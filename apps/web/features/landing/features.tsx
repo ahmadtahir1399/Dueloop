@@ -79,8 +79,8 @@ const DOT: Record<Tone, string> = {
 
 function Status({ tone, children }: { tone: Tone; children: React.ReactNode }) {
   return (
-    <span className={cn("flex items-center gap-1.5 t-caption font-medium whitespace-nowrap transition-colors duration-300", PILL[tone])}>
-      {tone === "busy" ? <Loader2 className="size-3 animate-spin motion-reduce:animate-none" /> : <span className={cn("size-1.5 rounded-full transition-colors duration-300", DOT[tone])} />}
+    <span className={cn("flex min-w-0 items-center gap-1.5 t-caption font-medium transition-colors duration-300", PILL[tone])}>
+      {tone === "busy" ? <Loader2 className="size-3 shrink-0 animate-spin motion-reduce:animate-none" /> : <span className={cn("size-1.5 shrink-0 rounded-full transition-colors duration-300", DOT[tone])} />}
       {children}
     </span>
   );
@@ -96,7 +96,7 @@ function Card({ icon: Icon, title, line, className, children }: { icon: typeof C
         </h3>
         <p className="t-body-sm text-ink-muted">{line}</p>
       </div>
-      <div aria-hidden="true" className="relative flex flex-1 flex-col justify-center px-6 pt-5 pb-6 select-none">
+      <div aria-hidden="true" className="relative flex min-w-0 flex-1 flex-col justify-center px-6 pt-5 pb-6 select-none">
         {children}
       </div>
     </li>
@@ -133,7 +133,7 @@ function ReminderScene() {
     },
   ];
   return (
-    <div className="grid gap-4">
+    <div className="grid min-w-0 grid-cols-1 gap-4">
       <div className={cn("relative overflow-hidden rounded-lg border border-line p-4 transition-colors duration-700", night ? "bg-inverse text-ink-inverse" : "bg-sunken")}>
         <div className="flex items-center justify-between">
           <span className="flex items-center gap-2">
@@ -201,7 +201,7 @@ function ApprovalScene() {
   return (
     <div className="relative">
       <div className="absolute inset-x-3 -bottom-2 h-full rounded-lg border border-line bg-sunken" />
-      <div key={m.inv} className={cn("feat-in relative grid gap-3 rounded-lg border border-line-strong bg-panel p-4 transition-all duration-500", leaving && "-translate-y-3 opacity-0")}>
+      <div key={m.inv} className={cn("feat-in relative grid min-w-0 grid-cols-1 gap-3 rounded-lg border border-line-strong bg-panel p-4 transition-all duration-500", leaving && "-translate-y-3 opacity-0")}>
         <div className="flex items-center justify-between gap-2">
           <span className="min-w-0 truncate t-caption text-ink-muted">To {m.to}</span>
           <span className="shrink-0 t-caption text-ink-muted">Email</span>
@@ -259,7 +259,7 @@ function KillSwitchScene() {
     return () => window.clearInterval(t);
   }, [running, still, on]);
   return (
-    <div className="grid gap-4">
+    <div className="grid min-w-0 grid-cols-1 gap-4">
       <div className="flex items-center justify-between rounded-lg border border-line bg-sunken px-4 py-3">
         <span className="grid">
           <span className="t-body-sm font-medium text-ink">{on ? "Sending" : "All sending paused"}</span>
@@ -279,7 +279,7 @@ function KillSwitchScene() {
           <span key={i} className={cn("h-6 flex-1 rounded-sm transition-colors duration-300", i < queued ? (on ? "bg-brand/70" : "bg-warning-line") : "bg-track")} />
         ))}
       </div>
-      <code className="w-fit rounded-md border border-line px-2.5 py-1 font-mono text-[0.75rem] whitespace-nowrap text-ink-muted">
+      <code className="block w-fit max-w-full truncate rounded-md border border-line px-2.5 py-1 font-mono text-[0.75rem] text-ink-muted">
         $ pnpm <span className="text-link">tenant pause</span> --global
       </code>
     </div>
@@ -296,7 +296,7 @@ function LedgerScene() {
   const applied = useCount(s >= 2 ? 450_000 : 0);
   const credit = useCount(s >= 3 ? 35_000 : 0);
   return (
-    <div className="grid gap-4">
+    <div className="grid min-w-0 grid-cols-1 gap-4">
       <div className={cn("flex items-center justify-between rounded-lg border px-4 py-3 transition-all duration-500", s >= 1 ? "border-success-line bg-success-soft/40" : "border-dashed border-line-strong")}>
         <span className="flex items-center gap-2 t-body-sm text-ink">
           {s >= 1 ? <BadgeCheck className="size-4 text-success-ink" /> : <Loader2 className="size-4 animate-spin text-ink-muted motion-reduce:animate-none" />}
@@ -350,7 +350,7 @@ function ImportScene() {
   const shown = Math.max(0, Math.min(I_ROWS.length, s - 1));
   const done = s >= 6;
   return (
-    <div className="grid gap-3">
+    <div className="grid min-w-0 grid-cols-1 gap-3">
       <div className="feat-in flex items-center justify-between gap-3 rounded-lg border border-line bg-sunken px-3 py-2.5">
         <span className="flex min-w-0 items-center gap-2 t-body-sm text-ink">
           <FileSpreadsheet strokeWidth={1.5} className="size-4 shrink-0 text-ink-muted" />
@@ -361,7 +361,7 @@ function ImportScene() {
       <div className="h-1 overflow-hidden rounded-full bg-track">
         <span className={cn("block h-full rounded-full bg-brand transition-[width] duration-500", ["w-0", "w-[8%]", "w-1/4", "w-1/2", "w-3/4", "w-full", "w-full", "w-full"][s])} />
       </div>
-      <ul className="grid min-h-[9.5rem] content-start gap-1.5">
+      <ul className="grid min-w-0 grid-cols-1 min-h-[9.5rem] content-start gap-1.5">
         {I_ROWS.slice(0, shown).map((r) => (
           <li key={r.row} className={cn("feat-in flex items-center justify-between gap-3 rounded-md px-3 py-2", r.ok ? "bg-sunken/60" : "bg-warning-soft/50")}>
             <span className="flex items-center gap-2 t-caption text-ink-muted">
@@ -405,7 +405,7 @@ function ReplyScene() {
   }, [s, running, still]);
   const checks = ["Sender verified by WhatsApp", "Date within 90 days", "Invoice is overdue"];
   return (
-    <div className="grid gap-3">
+    <div className="grid min-w-0 grid-cols-1 gap-3">
       <div className="max-w-[92%] rounded-lg rounded-bl-sm border border-line bg-sunken px-3.5 py-2.5">
         <p className="min-h-5 t-body-sm text-ink">
           {MESSAGE.slice(0, chars)}
@@ -418,7 +418,7 @@ function ReplyScene() {
           <Sparkles strokeWidth={1.5} className={cn("size-3.5", s === 1 && "animate-pulse")} />
           {s === 1 ? "Reading the reply" : "Suggests: promise to pay on 30 Nov"}
         </span>
-        <ul className="grid gap-1">
+        <ul className="grid min-w-0 grid-cols-1 gap-1">
           {checks.map((c, i) => (
             <li key={c} className={cn("flex items-center gap-1.5 t-caption transition-all duration-300", s >= i + 2 ? "text-ink opacity-100" : "text-ink-muted opacity-40")}>
               <Check className={cn("size-3.5 transition-colors duration-300", s >= i + 2 ? "text-success-ink" : "text-ink-muted")} />
@@ -457,12 +457,12 @@ function PaymentScene() {
   const items = FEED.slice(0, n).reverse().slice(0, 4);
   const total = useCount(FEED.slice(0, n).reduce((s, x) => s + x.cents, 0));
   return (
-    <div className="grid gap-3">
+    <div className="grid min-w-0 grid-cols-1 gap-3">
       <div className="flex items-baseline justify-between">
         <span className="t-caption text-ink-muted">Collected today</span>
         <span className="text-[1.5rem] font-medium tracking-tight text-ink tabular-nums">{usd(total)}</span>
       </div>
-      <ul className="grid min-h-[11.5rem] content-start gap-1.5">
+      <ul className="grid min-w-0 grid-cols-1 min-h-[11.5rem] content-start gap-1.5">
         {items.map((it, i) => (
           <li key={`${it.inv}-${n}-${i === 0 ? "new" : "old"}`} className={cn("flex items-center justify-between gap-3 rounded-md border border-line px-3 py-2", i === 0 && "feat-in border-line-strong")}>
             <span className="min-w-0">
@@ -515,7 +515,7 @@ export function Features() {
             </button>
           ) : null}
         </div>
-        <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-12">
+        <ul className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-12">
           <Card icon={CalendarClock} title="Reminders" line="Sent on schedule, never at night." className="md:col-span-2 lg:col-span-6 lg:row-span-2">
             <ReminderScene />
           </Card>
