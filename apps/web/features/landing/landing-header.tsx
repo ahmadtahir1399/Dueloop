@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { ThemeMenu, ThemeToggle } from "@/components/theme-toggle";
 import { Wordmark } from "@/components/ui/wordmark";
 import { cn } from "cn";
 
@@ -15,8 +14,9 @@ const LINKS = [
 ];
 
 /**
- * Landing header (§4.9.1, M24): transparent with inverse text over the hero, then a surface with a border once the
- * hero has scrolled past. Links move focus to the section heading. Tablet/mobile: links in a menu sheet.
+ * Landing header (§4.9.1, M24): transparent over the hero, then frosted glass with a border once the page scrolls.
+ * The landing page is dark in every theme (2026-11-24), so it has no theme control; the app keeps one.
+ * Links move focus to the section heading. Tablet/mobile: links in a menu sheet.
  */
 export function LandingHeader() {
   // "top": transparent over the hero; "hero": scrolled but still over the hero, solid inverse so nothing shows
@@ -44,16 +44,12 @@ export function LandingHeader() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-(--z-header) transition-colors-fast",
-        mode === "page"
-          ? "border-b border-line bg-canvas text-ink shadow-elev-1"
-          : mode === "hero"
-            ? "on-inverse border-b border-inverse-raised bg-inverse text-ink-inverse"
-            : "on-inverse border-b border-transparent bg-transparent text-ink-inverse",
+        mode === "top" ? "border-b border-transparent bg-transparent text-ink" : "border-b border-line bg-canvas/75 text-ink backdrop-blur-md",
       )}
     >
       <div className="mx-auto flex h-14 max-w-(--content-max) items-center gap-4 gutter lg:h-[72px]">
         <Link href="/" aria-label="Dueloop home" className="mr-auto rounded-sm">
-          <Wordmark inverse={!solid} />
+          <Wordmark />
         </Link>
         <nav aria-label="Sections" className="hidden lg:block">
           <ul className="flex gap-1">
@@ -66,15 +62,14 @@ export function LandingHeader() {
             ))}
           </ul>
         </nav>
-        <ThemeMenu inverse={!solid} />
         <Link href="/sign-in" className="inline-flex min-h-11 items-center rounded-md px-2 t-body-sm font-semibold hover:underline">
           Sign in
         </Link>
         <Link
           href="/sign-up"
           className={cn(
-            "press hidden min-h-11 items-center rounded-md px-4 t-body-sm font-semibold sm:inline-flex",
-            solid ? "bg-brand text-on-brand hover:bg-brand-hover" : "bg-neon text-on-neon hover:brightness-95",
+            "press hidden min-h-11 items-center rounded-full px-5 t-body-sm font-semibold sm:inline-flex",
+            solid ? "bg-neon text-on-neon shadow-glow-neon hover:brightness-105" : "bg-panel/70 text-ink ring-1 ring-line-control backdrop-blur hover:bg-panel",
           )}
         >
           Create account
@@ -118,12 +113,6 @@ export function LandingHeader() {
           <Link href="/sign-up" className="press inline-flex min-h-11 items-center justify-center rounded-md bg-brand px-4 font-semibold text-on-brand">
             Create account
           </Link>
-          <div className="grid gap-2">
-            <p aria-hidden="true" className="t-label">
-              Theme
-            </p>
-            <ThemeToggle />
-          </div>
         </div>
       </dialog>
     </header>

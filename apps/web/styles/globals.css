@@ -48,6 +48,7 @@
   --color-panel: var(--color-surface);
   --color-sunken: var(--color-surface-sunken);
   --color-raised: var(--color-surface-raised);
+  --color-well: var(--color-field);
   --color-inverse: var(--color-surface-inverse);
   --color-inverse-raised: var(--color-surface-inverse-raised);
   --color-line: var(--color-border);
@@ -259,6 +260,33 @@
   box-shadow: var(--glow-accent);
 }
 
+/* Landing (2026-11-24): soft sky light behind the hero, a sky gradient for the accent words, and a slow float for the
+ * silk artwork. Colours come from tokens only; the float stops under reduced motion. */
+@utility hero-glow {
+  background-image:
+    radial-gradient(55% 45% at 78% 30%, color-mix(in oklab, var(--color-primary) 24%, transparent), transparent 70%),
+    radial-gradient(35% 35% at 8% 85%, color-mix(in oklab, var(--color-accent) 10%, transparent), transparent 70%);
+}
+@utility text-sky-gradient {
+  background-image: linear-gradient(100deg, var(--color-link), var(--color-accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility silk-float {
+  animation: silk-float 14s var(--ease-standard) infinite alternate;
+}
+@keyframes silk-float {
+  from { transform: translate3d(0, 0, 0) rotate(0deg); }
+  to { transform: translate3d(-12px, 18px, 0) rotate(-1.5deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .silk-float { animation: none; }
+}
+@media (forced-colors: active) {
+  .text-sky-gradient { color: CanvasText; background: none; }
+}
+
 /* Windows High Contrast: keep chip and card edges visible. */
 @media (forced-colors: active) {
   .chip, .card-edge { border: 1px solid CanvasText; }
@@ -267,13 +295,10 @@
 /* ---- Landing page (S32) ---- */
 @layer components {
   /*
-   * The story (hero + "How it works") has ONE background for both columns: inverse while the hero is read, fading
-   * to the page background between beat 0 and 1 (--stage-mix, written by the scroll handler). The 3D stage is
-   * transparent on top of it, so there is no box and no seam. Text between the two follows the same mix.
+   * The story ("How it works") sits on the page background; the 3D stage is transparent on top of it, so there is
+   * no box and no seam. (The hero has its own section since 2026-11-24, so the old inverse-to-page blend is gone.)
    */
-  .story { background: color-mix(in oklab, var(--color-surface-inverse), var(--color-bg) var(--stage-mix, 0%)); }
-  .story-ink { color: color-mix(in oklab, var(--color-text-inverse), var(--color-text) var(--stage-mix, 0%)); }
-  .story-accent { color: color-mix(in oklab, var(--color-accent), var(--color-primary) var(--stage-mix, 0%)); }
+  .story { background: var(--color-bg); }
   .still { transition: opacity var(--duration-fast) var(--ease-standard); }
   .canvas-fade { transition: opacity var(--duration-slow) var(--ease-standard); }
   .reveal { animation: reveal-in var(--duration-transform-base) var(--ease-enter) both; animation-timeline: view(); animation-range: entry 0% entry 40%; }

@@ -24,13 +24,14 @@ export const metadata: Metadata = {
   },
 };
 
-// Theme: the same next-themes provider and stored choice as the app (§3.1.4), with the request's CSP nonce.
+// Theme: the landing page is dark in every theme (body.dark scopes the dark tokens, 2026-11-24); the provider stays so
+// the stored choice and the CSP nonce behave as in the app (§3.1.4).
 export default async function MarketingLayout({ children }: { children: React.ReactNode }) {
   await connection();
   const nonce = (await headers()).get("x-nonce") ?? undefined;
   return (
     <html lang="en" className={fontVariables} suppressHydrationWarning>
-      <body className="min-h-svh bg-canvas font-sans text-ink antialiased">
+      <body className="dark min-h-svh bg-canvas font-sans text-ink antialiased">
         <ThemeProvider nonce={nonce}>{children}</ThemeProvider>
       </body>
     </html>

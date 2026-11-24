@@ -1,16 +1,16 @@
 // One field shell (§7.3 "Our styling") shared by Input, Textarea, the Select and Combobox triggers and the date field,
 // so every control looks and behaves the same. Tokens only (D12).
-//   default   44 px, radius-sm, 1 px --input border (border-strong: 3:1 edge), surface background, body-md
+//   default   44 px, radius-md, 1 px --input border (border-strong: 3:1 edge), soft sky field fill, body-md
 //   hover     border --color-text (pointer devices only: Tailwind v4 hover)
 //   focus     border primary + a 2 px ring 2 px out that fades in (MI5: outline-color transitions)
 //   invalid   2 px error edge (inset shadow, so nothing shifts) and the ring turns error on focus
 //   read-only sunken background, no hover change; disabled: sunken + muted text
 export const FIELD_SHELL = [
-  "w-full min-w-0 rounded-sm border border-input bg-panel t-body-md text-ink",
+  "w-full min-w-0 rounded-md border border-input bg-well t-body-md text-ink",
   "outline-2 outline-offset-2 outline-solid outline-transparent",
   "transition-[color,background-color,border-color,outline-color,box-shadow] duration-(--duration-fast) ease-(--ease-standard)",
   "placeholder:text-ink-muted hover:border-ink",
-  "focus-visible:border-brand focus-visible:outline-focus",
+  "focus-visible:border-brand focus-visible:bg-panel focus-visible:outline-focus",
   "aria-invalid:border-error-ink aria-invalid:shadow-[inset_0_0_0_1px_var(--color-error-text)] aria-invalid:focus-visible:outline-error-ink",
   "disabled:cursor-not-allowed disabled:bg-sunken disabled:text-ink-muted disabled:hover:border-input",
 ].join(" ");

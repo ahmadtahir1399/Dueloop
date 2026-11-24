@@ -1,6 +1,6 @@
 "use client";
 
-// Story wrapper (§4.9.2, §6.2): hero (beat 0) and the seven steps share ONE sticky stage and one WebGL context.
+// Story wrapper (§4.9.2, §6.2): the section intro (beat 0) and the seven steps share ONE sticky stage and one WebGL context.
 // The DOM carries the meaning: step text is real HTML, the active step gets aria-current="step", the wrapper exposes
 // data-beat for tests. Scroll → a continuous beat in a ref (rAF-throttled, no React render per frame); React state
 // changes only when the integer beat changes. The canvas mounts after first idle, never under reduced motion.
@@ -60,8 +60,6 @@ export function StoryWrapper({ hero, steps }: { hero: React.ReactNode; steps: re
       beatRef.current = b;
       const whole = Math.min(7, Math.floor(b));
       setBeat((prev) => (prev === whole ? prev : whole));
-      // One background for the whole story: inverse (hero) → page background between beat 0 and 1 (no React render).
-      wrapper.current?.style.setProperty("--stage-mix", `${Math.min(1, Math.max(0, b - 0.45) / 0.55) * 100}%`);
       invalidateRef.current();
     };
     const onScroll = () => {
@@ -115,17 +113,12 @@ export function StoryWrapper({ hero, steps }: { hero: React.ReactNode; steps: re
             blocks.current[0] = el;
           }}
           data-story-block={0}
-          id="top"
-          className="on-inverse row-start-1 flex min-h-[calc(100svh-56px)] lg:col-start-1 flex-col justify-center gap-6 gutter py-16 text-ink-inverse lg:min-h-svh lg:pt-28 lg:pr-12 lg:pl-[max(var(--gutter),calc((100vw-var(--content-max))/2+var(--gutter)))]"
+          className="row-start-1 flex min-h-[55svh] flex-col justify-center gap-4 gutter py-16 text-ink lg:col-start-1 lg:min-h-[80svh] lg:pr-12 lg:pl-[max(var(--gutter),calc((100vw-var(--content-max))/2+var(--gutter)))]"
         >
           {hero}
         </div>
         <div className="row-start-3 gutter lg:col-start-1 lg:row-start-2 lg:pr-12 lg:pl-[max(var(--gutter),calc((100vw-var(--content-max))/2+var(--gutter)))]">
-          <h2 id="how" tabIndex={-1} className="story-accent pt-16 t-label">
-            How it works
-          </h2>
-          <p className="story-ink t-display-lg mt-2 max-w-md">From import to paid, in seven calm steps.</p>
-          <ol className="mt-6 grid">
+          <ol className="grid">
             {steps.map((s, i) => (
               <li
                 key={s.title}
@@ -139,7 +132,7 @@ export function StoryWrapper({ hero, steps }: { hero: React.ReactNode; steps: re
                 <div
                   className={cn(
                     "grid w-full gap-2 rounded-xl border p-5 transition-colors-fast md:p-6",
-                    beat === i + 1 ? "border-line-control bg-panel text-ink shadow-elev-1" : "border-line bg-panel text-ink-muted",
+                    beat === i + 1 ? "border-line-control bg-panel text-ink shadow-glow-brand" : "border-line bg-panel/60 text-ink-muted",
                   )}
                 >
                   <h3 className="t-heading-md text-ink">

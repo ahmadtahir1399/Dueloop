@@ -74,6 +74,7 @@
   --color-surface: #FFFFFF;
   --color-surface-sunken: #E8F3FA;
   --color-surface-raised: #FFFFFF;
+  --color-field: #F3F9FE; /* soft sky fill inside text fields; the border-strong edge stays for 3:1 */
   --color-surface-inverse: #082F49;
   --color-surface-inverse-raised: #0C4A6E;
   --color-border: #D6E6F2;
@@ -139,6 +140,7 @@
   --color-surface: #0B1C2A;
   --color-surface-sunken: #06121C;
   --color-surface-raised: #10263A;
+  --color-field: #0E2233;
   --color-surface-inverse: #082F49;
   --color-surface-inverse-raised: #0C4A6E;
   --color-border: #1B3346;
