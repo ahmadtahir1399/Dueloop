@@ -10,7 +10,7 @@ export default function SignInPage() {
   return (
     <AuthFrame>
       <div className="grid gap-1">
-        <h1 className="t-display-xl text-ink">Welcome back</h1>
+        <h1 className="t-display-md text-ink">Welcome back</h1>
         <p className="t-body-md text-ink-muted">Sign in to see what needs you today.</p>
       </div>
       <SignInForm />

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { DateTime } from "luxon";
-import { AlarmClock, CalendarClock, ChevronRight, Handshake, Wallet } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { can } from "@dueloop/authz";
 import { AgeingChart } from "@/components/ageing-chart";
 import { EmptyState } from "@/components/empty-state";
@@ -110,7 +110,6 @@ export default async function OverviewPage({ searchParams }: PageProps<"/overvie
           <KpiTile
             testId="kpi-overdue"
             tone="bright"
-            icon={AlarmClock}
             label="Overdue now"
             href="/invoices?status=overdue"
             value={money(o.overdue.map((r) => ({ currency: r.currency, v: r.balance })))}
@@ -118,8 +117,6 @@ export default async function OverviewPage({ searchParams }: PageProps<"/overvie
           />
           <KpiTile
             testId="kpi-recovered"
-            tone="bright"
-            icon={Wallet}
             label={`Collected, ${periodLabel}`}
             href="/invoices?status=paid"
             value={money(o.recovered.map((r) => ({ currency: r.currency, v: r.recovered })))}
@@ -127,8 +124,6 @@ export default async function OverviewPage({ searchParams }: PageProps<"/overvie
           />
           <KpiTile
             testId="kpi-promise"
-            tone="bright"
-            icon={Handshake}
             label="Promises kept"
             href="/invoices?status=promised"
             value={rate}
@@ -136,8 +131,6 @@ export default async function OverviewPage({ searchParams }: PageProps<"/overvie
           />
           <KpiTile
             testId="kpi-days"
-            tone="bright"
-            icon={CalendarClock}
             label="Average days to pay"
             value={o.daysToPay?.avgDaysToPay ?? "—"}
             sub={o.daysToPay ? `${o.daysToPay.invoices} invoices paid; ${o.daysToPay.avgDaysAfterDue} days after due on average` : "No invoices paid in this period"}

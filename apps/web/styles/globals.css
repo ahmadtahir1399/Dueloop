@@ -187,7 +187,7 @@
   .t-body-md { font-size: var(--text-body-md); line-height: 1.55; }
   .t-body-sm { font-size: var(--text-body-sm); line-height: 1.5; }
   .t-caption { font-size: var(--text-caption); line-height: 1.45; font-weight: 500; }
-  .t-label { font-size: var(--text-label); line-height: 1.4; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-muted); }
+  .t-label { font-size: var(--text-caption); line-height: 1.4; font-weight: 500; color: var(--color-text-muted); }
   .prose-width { max-width: 68ch; }
 
   .gutter { padding-inline: var(--gutter); }
@@ -260,69 +260,18 @@
   box-shadow: var(--glow-accent);
 }
 
-/* Landing (2026-11-24): soft sky light behind the hero, a sky gradient for the accent words, and a slow float for the
- * silk artwork. Colours come from tokens only; the float stops under reduced motion. */
-@utility hero-glow {
-  background-image:
-    radial-gradient(55% 45% at 78% 30%, color-mix(in oklab, var(--color-primary) 24%, transparent), transparent 70%),
-    radial-gradient(35% 35% at 8% 85%, color-mix(in oklab, var(--color-accent) 10%, transparent), transparent 70%);
-}
-@utility text-sky-gradient {
-  background-image: linear-gradient(100deg, var(--color-link), var(--color-accent));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-@utility silk-float {
-  animation: silk-float 14s var(--ease-standard) infinite alternate;
-}
-@keyframes silk-float {
-  from { transform: translate3d(0, 0, 0) rotate(0deg); }
-  to { transform: translate3d(-12px, 18px, 0) rotate(-1.5deg); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .silk-float { animation: none; }
-}
-@media (forced-colors: active) {
-  .text-sky-gradient { color: CanvasText; background: none; }
-}
-
-/* Hero 3D device (features/landing/hero-device.tsx) and the Benefits bento. Tokens only; motion stops under
- * reduced motion. The bob animates an INNER element so the layer's translateZ (on its wrapper) is never overwritten. */
+/* App window (features/landing/app-frame.tsx): a new event line fades in once; nothing else moves. */
 @layer components {
-  .device-glow {
-    background: radial-gradient(closest-side, color-mix(in oklab, var(--color-primary) 45%, transparent), transparent);
-    filter: blur(28px);
-  }
-  .device-bob { animation: device-bob 6s var(--ease-standard) infinite alternate; }
-  .device-bob-slow { animation: device-bob 8s var(--ease-standard) infinite alternate-reverse; }
-  .device-pop { animation: device-pop var(--duration-slow) var(--ease-settle); }
-  .device-chip { transition: background-color var(--duration-base) var(--ease-standard), color var(--duration-base) var(--ease-standard); }
-  .bento-card { transition: border-color var(--duration-base) var(--ease-standard), transform var(--duration-transform-base) var(--ease-standard); }
-  .bento-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: radial-gradient(90% 70% at 0% 0%, color-mix(in oklab, var(--color-primary) 14%, transparent), transparent 65%);
-    opacity: 0.7;
-    transition: opacity var(--duration-base) var(--ease-standard);
-  }
-  .bento-card:hover { border-color: var(--color-border-control); transform: translateY(-2px); }
-  .bento-card:hover::before { opacity: 1; }
+  .device-pop { animation: device-pop var(--duration-slow) var(--ease-enter); }
   @media (prefers-reduced-motion: reduce) {
-    .device-bob, .device-bob-slow, .device-pop { animation: none; }
-    .bento-card:hover { transform: none; }
+    .device-pop { animation: none; }
   }
-}
-@keyframes device-bob {
-  from { transform: translateY(0); }
-  to { transform: translateY(-10px); }
 }
 @keyframes device-pop {
-  from { opacity: 0; transform: translateY(6px) scale(0.98); }
+  from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: none; }
 }
+
 
 /* Windows High Contrast: keep chip and card edges visible. */
 @media (forced-colors: active) {

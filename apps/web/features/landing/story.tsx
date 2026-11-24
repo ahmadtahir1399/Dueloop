@@ -132,7 +132,7 @@ export function StoryWrapper({ hero, steps }: { hero: React.ReactNode; steps: re
                 <div
                   className={cn(
                     "grid w-full gap-2 rounded-xl border p-5 transition-colors-fast md:p-6",
-                    beat === i + 1 ? "border-line-control bg-panel text-ink shadow-glow-brand" : "border-line bg-panel/60 text-ink-muted",
+                    beat === i + 1 ? "border-line-strong bg-panel text-ink" : "border-line bg-panel text-ink-muted",
                   )}
                 >
                   <h3 className="t-heading-md text-ink">

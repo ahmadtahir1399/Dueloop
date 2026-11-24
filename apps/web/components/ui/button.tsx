@@ -11,12 +11,12 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-brand text-on-brand shadow-elev-1 hover:bg-brand-hover hover:shadow-glow-brand active:bg-brand-active",
+        default: "bg-brand text-on-brand hover:bg-brand-hover active:bg-brand-active",
         outline: "border-line-control bg-panel text-ink hover:border-line-strong hover:bg-sunken",
         secondary: "border-line-control bg-panel text-ink hover:border-line-strong hover:bg-sunken",
         ghost: "bg-transparent text-link hover:bg-brand-soft",
         destructive: "bg-danger text-on-danger hover:bg-danger-hover",
-        accent: "bg-neon text-on-neon shadow-glow-neon hover:brightness-105",
+        accent: "bg-neon text-on-neon hover:brightness-95",
         link: "h-auto px-0 text-link underline underline-offset-4 hover:no-underline",
       },
       size: {

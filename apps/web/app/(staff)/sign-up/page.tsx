@@ -10,7 +10,7 @@ export default function SignUpPage() {
   return (
     <AuthFrame>
       <div className="grid gap-1">
-        <h1 className="t-display-xl text-ink">Create an account</h1>
+        <h1 className="t-display-md text-ink">Create an account</h1>
         <p className="t-body-md text-ink-muted">You set up your business next. You can invite your team later.</p>
       </div>
       <SignUpForm />

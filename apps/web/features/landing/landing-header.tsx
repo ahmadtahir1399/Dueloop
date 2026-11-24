@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { ThemeMenu, ThemeToggle } from "@/components/theme-toggle";
 import { Wordmark } from "@/components/ui/wordmark";
 import { cn } from "cn";
@@ -15,22 +15,12 @@ const LINKS = [
 ];
 
 /**
- * Landing header (§4.9.1, M24): transparent over the hero, then frosted glass with a border once the page scrolls.
+ * Landing header (§4.9.1): fixed, opaque, one hairline; no blur, transparency or shadow (2026-11-24).
  * The theme control is the same as the app's (light, dark or system).
  * Links move focus to the section heading. Tablet/mobile: links in a menu sheet.
  */
 export function LandingHeader() {
-  // "top": transparent over the hero; "hero": scrolled but still over the hero, solid inverse so nothing shows
-  // through; "page": past the hero, page surface with a border (M24).
-  const [mode, setMode] = useState<"top" | "hero" | "page">("top");
-  const solid = mode === "page";
   const dialog = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const onScroll = () => setMode(window.scrollY < 8 ? "top" : window.scrollY < window.innerHeight * 0.45 ? "hero" : "page");
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
   const go = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     const target = document.querySelector<HTMLElement>(href);
     if (!target) return;
@@ -43,10 +33,7 @@ export function LandingHeader() {
   };
   return (
     <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-(--z-header) transition-colors-fast",
-        mode === "top" ? "border-b border-transparent bg-transparent text-ink" : "border-b border-line bg-canvas/75 text-ink backdrop-blur-md",
-      )}
+      className="fixed inset-x-0 top-0 z-(--z-header) border-b border-line bg-canvas text-ink"
     >
       <div className="mx-auto flex h-14 max-w-(--content-max) items-center gap-4 gutter lg:h-[72px]">
         <Link href="/" aria-label="Dueloop home" className="mr-auto rounded-sm">
@@ -70,8 +57,7 @@ export function LandingHeader() {
         <Link
           href="/sign-up"
           className={cn(
-            "press hidden min-h-11 items-center rounded-full px-5 t-body-sm font-semibold sm:inline-flex",
-            solid ? "bg-neon text-on-neon shadow-glow-neon hover:brightness-105" : "bg-panel/70 text-ink ring-1 ring-line-control backdrop-blur hover:bg-panel",
+            "press hidden min-h-11 items-center rounded-md bg-brand px-4 t-body-sm font-semibold text-on-brand hover:bg-brand-hover sm:inline-flex",
           )}
         >
           Create account
