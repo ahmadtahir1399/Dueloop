@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState, type KeyboardEvent } from "react";
 import { Banner } from "@/components/ui/banner";
 import { Button } from "@/components/ui/button";
 import { RhfSelect, type Choice } from "@/components/ui/choice-select";
@@ -9,6 +9,7 @@ import { Field, FormError } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Stepper } from "@/components/ui/stepper";
 import { onboardingSchema } from "@/forms/schemas";
+import { ONBOARDING_STEP_FIELDS, stepOfField } from "@/lib/onboarding-steps";
 import { useActionForm } from "@/lib/use-action-form";
 import { createBusiness, type OnboardingState } from "./actions";
 
@@ -16,7 +17,10 @@ const HOUR_OPTIONS = Array.from({ length: 24 }, (_, h) => ({ value: String(h), l
 
 /**
  * S04 Onboarding (F04): one form, shown as two steps (Business · Time & money). Only the fields the existing
- * create_tenant call accepts (no country; CONFLICTS C-21). Without JavaScript both steps show and post together.
+ * create_tenant call accepts (no country; CONFLICTS C-21).
+ * Enter on step 1 means Continue, never "submit the whole form" (the hidden Create button is the form's default
+ * button). Any refusal, from the browser check or the server, opens the step that holds the field and shows the
+ * message next to it; only errors that belong to no field use the banner.
  */
 export function OnboardingForm({ zones, currencies, defaultZone }: { zones: string[]; currencies: Choice[]; defaultZone: string }) {
   const [step, setStep] = useState(0);
@@ -26,16 +30,35 @@ export function OnboardingForm({ zones, currencies, defaultZone }: { zones: stri
     initial: {},
     defaultValues: { name: "", timezone: defaultZone, currency: "", quietStart: "20", quietEnd: "9" },
     id: "onboarding",
+    onInvalid: (errors) => {
+      const first = ONBOARDING_STEP_FIELDS.flat().find((f) => errors[f]);
+      const s = stepOfField(first);
+      if (s !== null) setStep(s);
+    },
   });
+  // A server refusal about one field (also after a post made before the page's scripts ran): open its step,
+  // show the message on the field and put the cursor there.
+  useEffect(() => {
+    const s = stepOfField(state.field ?? undefined);
+    if (!state.field || s === null || !state.error) return;
+    setStep(s);
+    form.setError(state.field, { type: "server", message: state.error });
+    requestAnimationFrame(() => form.setFocus(state.field as string));
+  }, [state, form]);
   const e = form.formState.errors;
   const next = async () => {
-    if (await form.trigger("name")) setStep(1);
+    if (await form.trigger(["name"])) setStep(1);
+  };
+  const enterContinues = (ev: KeyboardEvent<HTMLDivElement>) => {
+    if (ev.key !== "Enter" || ev.nativeEvent.isComposing || !(ev.target instanceof HTMLInputElement)) return;
+    ev.preventDefault();
+    void next();
   };
   return (
     <form {...formProps} className="grid gap-6" aria-label="Set up your business">
       <Stepper steps={["Business", "Time and money"]} current={step} label="Setup steps" />
-      <FormError id={errorId} message={state.error} />
-      <div className={step === 0 ? "step-enter grid gap-4" : "hidden"}>
+      <FormError id={errorId} message={state.field ? undefined : state.error} />
+      <div className={step === 0 ? "step-enter grid gap-4" : "hidden"} onKeyDown={enterContinues}>
         <Field id="name" label="Business name" help="Customers see this name on reminders and the pay page." error={e.name?.message as string | undefined}>
           {(a) => <Input {...a} autoComplete="organization" {...form.register("name")} />}
         </Field>

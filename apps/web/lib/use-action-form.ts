@@ -8,7 +8,7 @@
 // - Field names in the schema ARE the FormData names the action reads; test/forms.test.ts locks that.
 import { zodResolver } from "@hookform/resolvers/zod";
 import { startTransition, useActionState, useEffect, useRef, type FormEvent } from "react";
-import { useForm, type DefaultValues, type FieldValues, type UseFormReturn } from "react-hook-form";
+import { useForm, type DefaultValues, type FieldErrors, type FieldValues, type UseFormReturn } from "react-hook-form";
 import type { z } from "zod";
 
 export interface ActionFormResult<S> {
@@ -31,6 +31,8 @@ export function useActionForm<S extends { error?: string }, Schema extends z.Zod
   initial: S;
   defaultValues?: DefaultValues<z.input<Schema>>;
   id: string;
+  /** Called when the browser-side check refuses the submit (e.g. a multi-step form opens the step with the error). */
+  onInvalid?: (errors: FieldErrors<FieldValues>) => void;
 }): ActionFormResult<S> {
   const [state, formAction, pending] = useActionState<S, FormData>(
     opts.action as unknown as (prev: Awaited<S>, fd: FormData) => Promise<S>,
@@ -56,7 +58,7 @@ export function useActionForm<S extends { error?: string }, Schema extends z.Zod
       if (!el) return;
       const fd = submitter && "name" in submitter ? new FormData(el, submitter) : new FormData(el);
       startTransition(() => formAction(fd));
-    })(e);
+    }, opts.onInvalid)(e);
   };
   return { form, state: state as S, pending, formProps: { ref, action: formAction, onSubmit, noValidate: true }, errorId };
 }
