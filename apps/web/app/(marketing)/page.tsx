@@ -21,7 +21,7 @@ export default async function LandingPage() {
       <h1 className="t-display-2xl max-w-[16ch]">{COPY.h1}</h1>
       <p className="t-body-lg prose-width text-ink-inverse-muted">{COPY.sub}</p>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-        <Link href="/sign-up" className="press inline-flex min-h-13 items-center justify-center rounded-md bg-lime px-6 t-body-lg font-semibold text-on-lime hover:brightness-95">
+        <Link href="/sign-up" className="press inline-flex min-h-13 items-center justify-center rounded-md bg-neon px-6 t-body-lg font-semibold text-on-neon hover:brightness-95">
           {COPY.primaryCta}
         </Link>
         <a href="#how" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-3 t-body-md font-semibold text-ink-inverse hover:underline">
@@ -30,7 +30,7 @@ export default async function LandingPage() {
         </a>
       </div>
       <p className="flex items-start gap-2 t-body-sm text-ink-inverse-muted">
-        <CircleCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-lime" />
+        <CircleCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-neon" />
         {COPY.trust}
       </p>
     </>
@@ -59,10 +59,10 @@ export default async function LandingPage() {
           </ul>
         </section>
 
-        <section id="safety" aria-labelledby="safety-h" className="on-inverse bg-inverse py-20 text-ink-inverse">
+        <section id="safety" aria-labelledby="safety-h" className="on-inverse bg-inverse bg-sky-glow py-20 text-ink-inverse">
           <div className="mx-auto grid max-w-(--content-max) gap-8 gutter">
             <div className="grid gap-2">
-              <p className="t-label text-lime">Safety</p>
+              <p className="t-label text-neon">Safety</p>
               <h2 id="safety-h" tabIndex={-1} className="t-display-lg max-w-[20ch]">
                 {COPY.safetyH2}
               </h2>
@@ -152,12 +152,12 @@ export default async function LandingPage() {
           </div>
         </section>
 
-        <section aria-labelledby="cta-h" className="on-inverse bg-inverse text-ink-inverse">
+        <section aria-labelledby="cta-h" className="on-inverse bg-inverse bg-sky-glow text-ink-inverse">
           <div className="mx-auto flex max-w-(--content-max) flex-col items-start justify-between gap-6 gutter py-16 md:flex-row md:items-center">
             <h2 id="cta-h" className="t-display-lg max-w-[18ch]">
               {COPY.finalCta}
             </h2>
-            <Link href="/sign-up" className="press inline-flex min-h-13 items-center rounded-md bg-lime px-6 t-body-lg font-semibold text-on-lime hover:brightness-95">
+            <Link href="/sign-up" className="press inline-flex min-h-13 items-center rounded-md bg-neon px-6 t-body-lg font-semibold text-on-neon hover:brightness-95">
               {COPY.primaryCta}
             </Link>
           </div>

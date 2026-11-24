@@ -136,9 +136,9 @@ const TRAIL_DOTS = 16;
 const C = {
   stone: new Color(COLORS.stone),
   warm: new Color(COLORS.warm),
-  green: new Color(COLORS.evergreen),
+  green: new Color(COLORS.sky),
   barStone: new Color(COLORS.barStone),
-  barGreen: new Color(COLORS.barGreen),
+  barGreen: new Color(COLORS.barSky),
   promised: new Color(COLORS.promised),
 };
 
@@ -207,18 +207,18 @@ export function LoopScene({ beatRef, tier, paused, frozen, onFirstFrame, onTierD
       ring: new MeshStandardMaterial({ color: "#ffffff", roughness: 0.55, metalness: 0, transparent: true }),
       ringBars: new MeshStandardMaterial({ color: "#ffffff", roughness: 0.55, metalness: 0, transparent: true }),
       // lime / ink fade with the ring; the *Solid pair is for the story props, which have their own timing.
-      lime: new MeshStandardMaterial({ color: COLORS.lime, roughness: 0.5, metalness: 0, transparent: true }),
+      lime: new MeshStandardMaterial({ color: COLORS.neon, roughness: 0.5, metalness: 0, transparent: true }),
       ink: new MeshStandardMaterial({ color: COLORS.ink, roughness: 0.6, metalness: 0, transparent: true }),
-      limeSolid: new MeshStandardMaterial({ color: COLORS.lime, emissive: COLORS.lime, emissiveIntensity: 0.3, roughness: 0.45, metalness: 0 }),
+      limeSolid: new MeshStandardMaterial({ color: COLORS.neon, emissive: COLORS.neon, emissiveIntensity: 0.3, roughness: 0.45, metalness: 0 }),
       inkSolid: new MeshStandardMaterial({ color: COLORS.ink, roughness: 0.5, metalness: 0 }),
-      limeFade: new MeshStandardMaterial({ color: COLORS.lime, emissive: COLORS.lime, emissiveIntensity: 0.3, roughness: 0.45, metalness: 0, transparent: true }),
-      dialWindow: new MeshStandardMaterial({ color: COLORS.evergreen, roughness: 0.6, metalness: 0, transparent: true }),
-      ripple: new MeshBasicMaterial({ color: COLORS.lime, transparent: true, depthWrite: false }),
+      limeFade: new MeshStandardMaterial({ color: COLORS.neon, emissive: COLORS.neon, emissiveIntensity: 0.3, roughness: 0.45, metalness: 0, transparent: true }),
+      dialWindow: new MeshStandardMaterial({ color: COLORS.sky, roughness: 0.6, metalness: 0, transparent: true }),
+      ripple: new MeshBasicMaterial({ color: COLORS.neon, transparent: true, depthWrite: false }),
       story: new MeshStandardMaterial({ color: COLORS.stone, roughness: 0.55, metalness: 0 }),
       storyBar: new MeshStandardMaterial({ color: COLORS.barStone, roughness: 0.55, metalness: 0 }),
       prop: new MeshStandardMaterial({ color: COLORS.prop, roughness: 0.46, metalness: 0 }),
       markInk: new MeshStandardMaterial({ color: COLORS.prop, roughness: 0.7, metalness: 0 }),
-      wing: new MeshStandardMaterial({ color: COLORS.evergreen, roughness: 0.5, metalness: 0, side: DoubleSide }),
+      wing: new MeshStandardMaterial({ color: COLORS.sky, roughness: 0.5, metalness: 0, side: DoubleSide }),
       keel: new MeshStandardMaterial({ color: COLORS.prop, roughness: 0.5, metalness: 0, side: DoubleSide }),
       dial: new MeshStandardMaterial({ color: COLORS.paper, roughness: 0.5, metalness: 0 }),
       tile: new MeshStandardMaterial({ color: COLORS.prop, roughness: 0.42, metalness: 0 }),
@@ -625,7 +625,7 @@ export function LoopScene({ beatRef, tier, paused, frozen, onFirstFrame, onTierD
     <>
       <ambientLight intensity={0.6 * Math.PI} />
       <directionalLight position={[3, 5, 4]} intensity={0.9 * Math.PI} />
-      {tier === 2 ? <pointLight position={[-4, 2, -3]} intensity={0.25 * Math.PI * 12} color={COLORS.lime} /> : null}
+      {tier === 2 ? <pointLight position={[-4, 2, -3]} intensity={0.25 * Math.PI * 12} color={COLORS.neon} /> : null}
 
       <group ref={ringGroup}>
         <instancedMesh

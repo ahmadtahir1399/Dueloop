@@ -9,18 +9,18 @@ export const BEAT_COUNT = 8;
 
 /** Colours from the token table (§3.1.1). The scene files are the only place hex may appear outside tokens.css. */
 export const COLORS = {
-  stone: "#EEF0EC",
-  warm: "#ADDBC0",
-  evergreen: "#4DA477",
-  barStone: "#C3C9C1",
-  barGreen: "#1F6E48",
-  promised: "#BBD0F7",
-  lime: "#C8F169",
-  ink: "#0A2318",
-  inverse: "#0A2318",
-  bg: "#F7F8F6",
-  rail: "#C3C9C1",
-  prop: "#1F6E48",
+  stone: "#E8F3FA",
+  warm: "#BAE6FD",
+  sky: "#38BDF8",
+  barStone: "#B9CEDD",
+  barSky: "#0369A1",
+  promised: "#C7D2FE",
+  neon: "#4FDBFF",
+  ink: "#082F49",
+  inverse: "#082F49",
+  bg: "#F4F9FD",
+  rail: "#B9CEDD",
+  prop: "#0369A1",
   paper: "#FFFFFF",
 } as const;
 

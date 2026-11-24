@@ -24,7 +24,7 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
       >
         Skip to content
       </a>
-      <aside className="on-inverse sticky top-0 hidden h-svh flex-col gap-6 overflow-y-auto bg-inverse px-3 py-4 md:flex">
+      <aside className="on-inverse sticky top-0 hidden h-svh flex-col gap-6 overflow-y-auto bg-inverse bg-sky-glow px-3 py-4 md:flex">
         <Link href="/overview" aria-label="Dueloop, go to Overview" className="flex min-h-11 items-center rounded-md px-2 max-lg:justify-center">
           <Wordmark inverse compact="below-lg" />
         </Link>

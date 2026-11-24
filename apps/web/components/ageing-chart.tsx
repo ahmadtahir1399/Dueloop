@@ -31,7 +31,7 @@ export function AgeingChart({ rows, inverse = false }: { rows: { currency: strin
                     <th scope="row" className="py-1.5 pr-3 text-left font-normal">
                       <span className="block">{BUCKET_LABEL[b]}</span>
                       <span aria-hidden="true" className={cn("mt-1 block h-1.5 rounded-full", inverse ? "bg-inverse-raised" : "bg-track")}>
-                        <span className={cn("block h-1.5 rounded-full", b === "not_due" ? "bg-chart-2" : inverse ? "bg-lime" : "bg-chart-1")} style={{ width: `${pct}%` }} />
+                        <span className={cn("block h-1.5 rounded-full", b === "not_due" ? "bg-chart-2" : inverse ? "bg-neon" : "bg-chart-1")} style={{ width: `${pct}%` }} />
                       </span>
                     </th>
                     <td className={cn("py-1.5 pr-3 text-right tabular-nums", inverse ? "text-ink-inverse-muted" : "text-ink-muted")}>{r?.invoices ?? 0}</td>

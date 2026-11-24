@@ -74,7 +74,7 @@ export function LandingHeader() {
           href="/sign-up"
           className={cn(
             "press hidden min-h-11 items-center rounded-md px-4 t-body-sm font-semibold sm:inline-flex",
-            solid ? "bg-brand text-on-brand hover:bg-brand-hover" : "bg-lime text-on-lime hover:brightness-95",
+            solid ? "bg-brand text-on-brand hover:bg-brand-hover" : "bg-neon text-on-neon hover:brightness-95",
           )}
         >
           Create account

@@ -1,20 +1,20 @@
 /*
  * Dueloop design tokens (docs/redesign/REDESIGN.md §3). The ONLY place where colours, font sizes, spacing, radii,
  * shadows, z-index and motion values are written as literals (plus features/landing/three/* for the 3D scene).
- * Components use the semantic tokens (--color-text-muted), never the primitive scales (--green-600) or raw hex.
+ * Components use the semantic tokens (--color-text-muted), never the primitive scales (--sky-600) or raw hex.
  * Contrast pairs are checked by scripts/check-contrast.ts (D1); light/dark parity by test/tokens.test.ts.
  * Theme switching (§3.1.4): next-themes sets class="light" or class="dark" on <html>; nothing else selects a theme.
  */
 
 :root {
-  /* ---- Primitive scales (§3.1.1) ---- */
-  --green-50: #EEF7F1; --green-100: #D6EDDF; --green-200: #ADDBC0; --green-300: #7DC29C; --green-400: #4DA477;
-  --green-500: #2D875B; --green-600: #1F6E48; --green-700: #1A5A3C; --green-800: #164831; --green-900: #123A28;
-  --green-950: #0A2318;
-  --stone-0: #FFFFFF; --stone-50: #F7F8F6; --stone-100: #EEF0EC; --stone-200: #DDE1DB; --stone-300: #C3C9C1;
-  --stone-400: #98A096; --stone-500: #6E776D; --stone-600: #555D54; --stone-700: #3F463F; --stone-800: #2A302A;
-  --stone-900: #1A1F1B; --stone-950: #0E120F;
-  --lime: #C8F169;
+  /* ---- Primitive scales (§3.1.1): sky blue, cool slate, one neon accent ---- */
+  --sky-50: #F0F9FF; --sky-100: #E0F2FE; --sky-200: #BAE6FD; --sky-300: #7DD3FC; --sky-400: #38BDF8;
+  --sky-500: #0EA5E9; --sky-600: #0284C7; --sky-700: #0369A1; --sky-800: #075985; --sky-900: #0C4A6E;
+  --sky-950: #082F49;
+  --slate-0: #FFFFFF; --slate-50: #F4F9FD; --slate-100: #E8F3FA; --slate-200: #D6E6F2; --slate-300: #B9CEDD;
+  --slate-400: #8FA8BC; --slate-500: #64788A; --slate-600: #475B6E; --slate-700: #30475C; --slate-800: #1B3346;
+  --slate-900: #0B1B2B; --slate-950: #06121C;
+  --neon: #4FDBFF;
 
   /* ---- Typography (§3.2) ---- */
   --font-family-body: var(--font-body, system-ui), system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Arabic", sans-serif;
@@ -70,53 +70,57 @@
 :root,
 .light {
   color-scheme: light;
-  --color-bg: #F7F8F6;
+  --color-bg: #F4F9FD;
   --color-surface: #FFFFFF;
-  --color-surface-sunken: #EEF0EC;
+  --color-surface-sunken: #E8F3FA;
   --color-surface-raised: #FFFFFF;
-  --color-surface-inverse: #0A2318;
-  --color-surface-inverse-raised: #164831;
-  --color-border: #DDE1DB;
-  --color-border-strong: #6E776D;
-  --color-border-control: #C3C9C1;
-  --color-text: #1A1F1B;
-  --color-text-secondary: #3F463F;
-  --color-text-muted: #555D54;
-  --color-text-subtle: #6E776D; /* >= 24px or icons only */
+  --color-surface-inverse: #082F49;
+  --color-surface-inverse-raised: #0C4A6E;
+  --color-border: #D6E6F2;
+  --color-border-strong: #64788A;
+  --color-border-control: #B9CEDD;
+  --color-text: #0B1B2B;
+  --color-text-secondary: #30475C;
+  --color-text-muted: #475B6E;
+  --color-text-subtle: #64788A; /* >= 24px or icons only */
   --color-text-inverse: #FFFFFF;
-  --color-text-inverse-muted: #ADDBC0;
-  --color-primary: #1F6E48;
-  --color-primary-hover: #1A5A3C;
-  --color-primary-active: #164831;
+  --color-text-inverse-muted: #A5DAF5;
+  --color-primary: #0369A1;
+  --color-primary-hover: #075985;
+  --color-primary-active: #0C4A6E;
   --color-on-primary: #FFFFFF;
-  --color-primary-soft: #EEF7F1;
-  --color-primary-soft-text: #1A5A3C;
-  --color-selected: #D6EDDF;
-  --color-link: #1F6E48;
-  --color-accent: #C8F169;
-  --color-on-accent: #0A2318;
-  --color-focus-ring: #1F6E48;
-  --color-focus-ring-inverse: #C8F169;
+  --color-primary-soft: #E6F4FC;
+  --color-primary-soft-text: #075985;
+  --color-selected: #CDEAFB;
+  --color-link: #0369A1;
+  --color-accent: #4FDBFF;
+  --color-on-accent: #082F49;
+  --color-focus-ring: #0284C7;
+  --color-focus-ring-inverse: #4FDBFF;
   --color-success-text: #1A5A3C; --color-success-bg: #EEF7F1; --color-success-border: #ADDBC0;
   --color-warning-text: #8A5A00; --color-warning-bg: #FFF4DB; --color-warning-border: #F0D28A;
   --color-error-text: #B42318; --color-error-bg: #FEF0EE; --color-error-border: #F6C2BB;
-  --color-info-text: #2856A8; --color-info-bg: #EDF3FF; --color-info-border: #BBD0F7;
-  --color-escalated-text: #FFFFFF; --color-escalated-bg: #2A302A;
-  --color-neutral-chip-text: #3F463F; --color-neutral-chip-bg: #EEF0EC;
+  --color-info-text: #4338CA; --color-info-bg: #EEF2FF; --color-info-border: #C7D2FE;
+  --color-escalated-text: #FFFFFF; --color-escalated-bg: #1E293B;
+  --color-neutral-chip-text: #334155; --color-neutral-chip-bg: #EEF2F6;
   --color-destructive: #B42318;
   --color-destructive-hover: #912018;
   --color-on-destructive: #FFFFFF;
-  --color-chart-1: #2D875B;
-  --color-chart-2: #98A096;
-  --color-chart-track: #DDE1DB;
-  --color-scrim: rgb(10 35 24 / 0.45);
+  --color-chart-1: #0EA5E9;
+  --color-chart-2: #8FA8BC;
+  --color-chart-track: #D6E6F2;
+  --color-scrim: rgb(8 47 73 / 0.45);
+  /* Neon sky glow: decoration only, never the sole signal (focus keeps its outline). */
+  --glow-accent: 0 0 0 1px rgb(79 219 255 / .55), 0 0 18px rgb(79 219 255 / .45);
+  --glow-primary: 0 6px 18px -6px rgb(2 132 199 / .55);
+  --gradient-inverse: radial-gradient(120% 90% at 85% 0%, #0C4A6E 0%, #082F49 55%, #061E30 100%);
 
   /* ---- Elevation (§3.5) ---- */
   --elev-0: none;
-  --elev-1: 0 1px 2px rgb(10 35 24 / .06), 0 1px 1px rgb(10 35 24 / .04);
-  --elev-2: 0 4px 12px -2px rgb(10 35 24 / .08), 0 2px 4px -2px rgb(10 35 24 / .06);
-  --elev-3: 0 12px 32px -8px rgb(10 35 24 / .18), 0 4px 8px -4px rgb(10 35 24 / .08);
-  --elev-4: 0 24px 64px -12px rgb(10 35 24 / .28);
+  --elev-1: 0 1px 2px rgb(8 47 73 / .06), 0 1px 1px rgb(8 47 73 / .04);
+  --elev-2: 0 4px 12px -2px rgb(8 47 73 / .08), 0 2px 4px -2px rgb(8 47 73 / .06);
+  --elev-3: 0 12px 32px -8px rgb(8 47 73 / .18), 0 4px 8px -4px rgb(8 47 73 / .08);
+  --elev-4: 0 24px 64px -12px rgb(8 47 73 / .28);
 }
 
 @media (min-width: 768px) {
@@ -131,50 +135,53 @@
  * dark, so following the OS is its job, not a media query here. */
 .dark {
   color-scheme: dark;
-  --color-bg: #0C110E;
-  --color-surface: #141A16;
-  --color-surface-sunken: #0C110E;
-  --color-surface-raised: #1B231E;
-  --color-surface-inverse: #0A2318;
-  --color-surface-inverse-raised: #164831;
-  --color-border: #2A332D;
-  --color-border-strong: #6B776F;
-  --color-border-control: #6B776F;
-  --color-text: #E8EDE9;
-  --color-text-secondary: #C3C9C1;
-  --color-text-muted: #9AA59D;
-  --color-text-subtle: #9AA59D;
+  --color-bg: #06121C;
+  --color-surface: #0B1C2A;
+  --color-surface-sunken: #06121C;
+  --color-surface-raised: #10263A;
+  --color-surface-inverse: #082F49;
+  --color-surface-inverse-raised: #0C4A6E;
+  --color-border: #1B3346;
+  --color-border-strong: #5F7A90;
+  --color-border-control: #5F7A90;
+  --color-text: #E6F1F8;
+  --color-text-secondary: #B9CEDD;
+  --color-text-muted: #8FA8BC;
+  --color-text-subtle: #8FA8BC;
   --color-text-inverse: #FFFFFF;
-  --color-text-inverse-muted: #ADDBC0;
-  --color-primary: #4DA477;
-  --color-primary-hover: #7DC29C;
-  --color-primary-active: #ADDBC0;
-  --color-on-primary: #0A2318;
-  --color-primary-soft: #123A28;
-  --color-primary-soft-text: #ADDBC0;
-  --color-selected: #123A28;
-  --color-link: #7DC29C;
-  --color-accent: #C8F169;
-  --color-on-accent: #0A2318;
-  --color-focus-ring: #C8F169;
-  --color-focus-ring-inverse: #C8F169;
+  --color-text-inverse-muted: #A5DAF5;
+  --color-primary: #38BDF8;
+  --color-primary-hover: #7DD3FC;
+  --color-primary-active: #BAE6FD;
+  --color-on-primary: #082F49;
+  --color-primary-soft: #0C2F47;
+  --color-primary-soft-text: #A5DAF5;
+  --color-selected: #0C2F47;
+  --color-link: #7DD3FC;
+  --color-accent: #4FDBFF;
+  --color-on-accent: #082F49;
+  --color-focus-ring: #4FDBFF;
+  --color-focus-ring-inverse: #4FDBFF;
   --color-success-text: #7DC29C; --color-success-bg: #10261A; --color-success-border: #1F4A33;
   --color-warning-text: #F2C14E; --color-warning-bg: #2A2110; --color-warning-border: #4A3A12;
   --color-error-text: #FF8A7A; --color-error-bg: #2C1412; --color-error-border: #5A2420;
-  --color-info-text: #8CB4FF; --color-info-bg: #131D33; --color-info-border: #25365C;
-  --color-escalated-text: #0E120F; --color-escalated-bg: #E8EDE9;
-  --color-neutral-chip-text: #C3C9C1; --color-neutral-chip-bg: #2A302A;
+  --color-info-text: #A5B4FC; --color-info-bg: #1A1D3A; --color-info-border: #2E3466;
+  --color-escalated-text: #06121C; --color-escalated-bg: #E6F1F8;
+  --color-neutral-chip-text: #B9CEDD; --color-neutral-chip-bg: #1B3346;
   --color-destructive: #FF8A7A;
   --color-destructive-hover: #FFB1A6;
   --color-on-destructive: #2C1412;
-  --color-chart-1: #4DA477;
-  --color-chart-2: #6B776F;
-  --color-chart-track: #2A332D;
+  --color-chart-1: #38BDF8;
+  --color-chart-2: #5F7A90;
+  --color-chart-track: #1B3346;
   --color-scrim: rgb(0 0 0 / 0.6);
-  --elev-1: 0 0 0 1px #2A332D;
-  --elev-2: 0 0 0 1px #2A332D, 0 4px 12px rgb(0 0 0 / .4);
-  --elev-3: 0 0 0 1px #2A332D, 0 12px 32px rgb(0 0 0 / .5);
-  --elev-4: 0 0 0 1px #2A332D, 0 24px 64px rgb(0 0 0 / .6);
+  --glow-accent: 0 0 0 1px rgb(79 219 255 / .6), 0 0 22px rgb(79 219 255 / .5);
+  --glow-primary: 0 0 0 1px rgb(56 189 248 / .4), 0 0 20px -2px rgb(56 189 248 / .45);
+  --gradient-inverse: radial-gradient(120% 90% at 85% 0%, #0C4A6E 0%, #082F49 55%, #04131F 100%);
+  --elev-1: 0 0 0 1px #1B3346;
+  --elev-2: 0 0 0 1px #1B3346, 0 4px 12px rgb(0 0 0 / .4);
+  --elev-3: 0 0 0 1px #1B3346, 0 12px 32px rgb(0 0 0 / .5);
+  --elev-4: 0 0 0 1px #1B3346, 0 24px 64px rgb(0 0 0 / .6);
 }
 
 /* ---- Reduced motion (§3.7, §6.4): transform/layout durations collapse; opacity/colour keep `fast`. ---- */

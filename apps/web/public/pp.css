@@ -4,17 +4,17 @@
  * it; keep the two in step). Light and dark follow the OS only. Visible focus everywhere.
  */
 :root {
-  --bg: #F7F8F6;
+  --bg: #F4F9FD;
   --surface: #FFFFFF;
-  --sunken: #EEF0EC;
-  --fg: #1A1F1B;
-  --muted: #555D54;
-  --line: #DDE1DB;
-  --line-strong: #6E776D;
-  --primary: #1F6E48;
-  --primary-hover: #1A5A3C;
+  --sunken: #E8F3FA;
+  --fg: #0B1B2B;
+  --muted: #475B6E;
+  --line: #D6E6F2;
+  --line-strong: #64788A;
+  --primary: #0369A1;
+  --primary-hover: #075985;
   --on-primary: #FFFFFF;
-  --focus: #1F6E48;
+  --focus: #0284C7;
   --ok: #1A5A3C;
   --ok-bg: #EEF7F1;
   --warn: #8A5A00;
@@ -27,17 +27,17 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0C110E;
-    --surface: #141A16;
-    --sunken: #1B231E;
-    --fg: #E8EDE9;
-    --muted: #9AA59D;
-    --line: #2A332D;
-    --line-strong: #6B776F;
-    --primary: #4DA477;
-    --primary-hover: #7DC29C;
-    --on-primary: #0A2318;
-    --focus: #C8F169;
+    --bg: #06121C;
+    --surface: #0B1C2A;
+    --sunken: #10263A;
+    --fg: #E6F1F8;
+    --muted: #8FA8BC;
+    --line: #1B3346;
+    --line-strong: #5F7A90;
+    --primary: #38BDF8;
+    --primary-hover: #7DD3FC;
+    --on-primary: #082F49;
+    --focus: #4FDBFF;
     --ok: #7DC29C;
     --ok-bg: #10261A;
     --warn: #F2C14E;

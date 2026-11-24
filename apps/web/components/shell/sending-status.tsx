@@ -6,7 +6,7 @@ const hh = (h: number) => `${String(h).padStart(2, "0")}:00`;
 export function SendingStatus({ paused, canToggle, quietStart, quietEnd }: { paused: boolean; canToggle: boolean; quietStart: number; quietEnd: number }) {
   const text = (
     <span className="flex items-center gap-2">
-      <span aria-hidden="true" className={paused ? "size-2 rounded-full bg-warning-line" : "size-2 rounded-full bg-lime"} />
+      <span aria-hidden="true" className={paused ? "size-2 rounded-full bg-warning-line" : "size-2 rounded-full bg-neon glow-neon"} />
       <span>Sending: {paused ? "Paused" : "On"}</span>
     </span>
   );

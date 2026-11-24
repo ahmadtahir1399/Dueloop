@@ -1,7 +1,7 @@
 import { Check } from "lucide-react";
 import { cn } from "cn";
 
-/** Stepper (§7.2): done = primary, current = lime ring, todo = stone. Mobile: "Step n of m" + progress bar. */
+/** Stepper (§7.2): done = primary, current = neon ring, todo = stone. Mobile: "Step n of m" + progress bar. */
 export function Stepper({ steps, current, label = "Progress" }: { steps: string[]; current: number; label?: string }) {
   return (
     <nav aria-label={label}>
@@ -20,7 +20,7 @@ export function Stepper({ steps, current, label = "Progress" }: { steps: string[
                 className={cn(
                   "flex size-7 items-center justify-center rounded-full t-caption font-semibold transition-colors-fast",
                   state === "done" && "bg-brand text-on-brand",
-                  state === "current" && "bg-panel text-ink ring-2 ring-lime ring-offset-2 ring-offset-canvas",
+                  state === "current" && "bg-panel text-ink ring-2 ring-neon ring-offset-2 ring-offset-canvas",
                   state === "todo" && "bg-sunken text-ink-muted",
                 )}
               >

@@ -67,8 +67,8 @@
   --color-brand-soft-ink: var(--color-primary-soft-text);
   --color-selected: var(--color-selected);
   --color-link: var(--color-link);
-  --color-lime: var(--color-accent);
-  --color-on-lime: var(--color-on-accent);
+  --color-neon: var(--color-accent);
+  --color-on-neon: var(--color-on-accent);
   --color-focus: var(--color-focus-ring);
   --color-success-ink: var(--color-success-text);
   --color-success-soft: var(--color-success-bg);
@@ -96,6 +96,8 @@
   --shadow-elev-2: var(--elev-2);
   --shadow-elev-3: var(--elev-3);
   --shadow-elev-4: var(--elev-4);
+  --shadow-glow-neon: var(--glow-accent);
+  --shadow-glow-brand: var(--glow-primary);
 
   --ease-standard: var(--ease-standard);
   --ease-enter: var(--ease-enter);
@@ -105,7 +107,7 @@
 
 /* shadcn variable names → tokens: the §7.3 bridge table, row for row. Defined once; light and dark follow because
  * the tokens they point at are redefined under .dark. shadcn's --accent is its hover/highlight background, so it is
- * primary-soft: our lime accent is never mapped to it. test/shadcn-bridge.test.ts locks this table. */
+ * primary-soft: our neon accent is never mapped to it. test/shadcn-bridge.test.ts locks this table. */
 :root {
   --radius: var(--radius-md); /* 10px */
   --background: var(--color-bg);
@@ -151,6 +153,13 @@
   .on-inverse :focus-visible,
   .on-inverse:focus-visible {
     outline-color: var(--color-focus-ring-inverse);
+  }
+  ::selection {
+    background: var(--color-selected);
+    color: var(--color-text);
+  }
+  html {
+    scrollbar-color: var(--color-border-strong) transparent;
   }
   [id] {
     scroll-margin-top: calc(var(--header-height) + var(--space-2));
@@ -238,6 +247,16 @@
 @keyframes skeleton {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.6; }
+}
+
+/* Sky glow: the deep-sky inverse surface gets a soft radial light (sidebar, dark landing bands, ageing card).
+ * background-image only, so bg-inverse stays the colour underneath and forced-colors drops it cleanly. */
+@utility bg-sky-glow {
+  background-image: var(--gradient-inverse);
+}
+/* A live "neon" dot (sending on, waiting work). Decorative: the text beside it carries the meaning. */
+@utility glow-neon {
+  box-shadow: var(--glow-accent);
 }
 
 /* Windows High Contrast: keep chip and card edges visible. */

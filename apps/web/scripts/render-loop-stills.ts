@@ -45,7 +45,7 @@ for (let beat = 0; beat < 8; beat++) {
   const png = await page.locator("#loop-dev").screenshot({ type: "png", omitBackground: true });
   writeFileSync(path.join(out, `loop-beat-${beat}.webp`), await encode(page, png, 1200, 1200, "image/webp"));
   writeFileSync(path.join(out, `loop-beat-${beat}-600.webp`), await encode(page, png, 600, 600, "image/webp"));
-  if (beat === 7) writeFileSync(path.join(out, "og-beat-7.png"), await encode(page, png, 1200, 630, "image/png", { x: 0, y: 285, w: 1200, h: 630 }, "#F7F8F6"));
+  if (beat === 7) writeFileSync(path.join(out, "og-beat-7.png"), await encode(page, png, 1200, 630, "image/png", { x: 0, y: 285, w: 1200, h: 630 }, "#F4F9FD"));
   console.log(`beat ${beat}: written`);
 }
 await browser.close();

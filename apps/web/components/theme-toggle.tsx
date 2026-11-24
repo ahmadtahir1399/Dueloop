@@ -33,7 +33,7 @@ export function ThemeToggle({ className }: { className?: string }) {
   const { theme, setTheme } = useTheme();
   const mounted = useMounted();
   const id = useId();
-  const current: Choice = isChoice(theme) ? theme : "system";
+  const current: Choice = isChoice(theme) ? theme : "light";
   return (
     <fieldset data-motion="MI30" data-testid="theme-toggle" className={cn("min-w-0", className)}>
       <legend className="sr-only">Theme</legend>

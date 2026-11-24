@@ -163,7 +163,7 @@ export default async function OverviewPage({ searchParams }: PageProps<"/overvie
           )}
         </section>
 
-        <section aria-labelledby="ageing-h" className="on-inverse card-edge grid content-start gap-4 rounded-xl bg-inverse p-5 text-ink-inverse">
+        <section aria-labelledby="ageing-h" className="on-inverse card-edge grid content-start gap-4 rounded-xl bg-inverse bg-sky-glow p-5 text-ink-inverse">
           <h2 id="ageing-h" className="t-heading-md">
             Open balance by age
           </h2>
