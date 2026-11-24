@@ -287,6 +287,43 @@
   .text-sky-gradient { color: CanvasText; background: none; }
 }
 
+/* Hero 3D device (features/landing/hero-device.tsx) and the Benefits bento. Tokens only; motion stops under
+ * reduced motion. The bob animates an INNER element so the layer's translateZ (on its wrapper) is never overwritten. */
+@layer components {
+  .device-glow {
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--color-primary) 45%, transparent), transparent);
+    filter: blur(28px);
+  }
+  .device-bob { animation: device-bob 6s var(--ease-standard) infinite alternate; }
+  .device-bob-slow { animation: device-bob 8s var(--ease-standard) infinite alternate-reverse; }
+  .device-pop { animation: device-pop var(--duration-slow) var(--ease-settle); }
+  .device-chip { transition: background-color var(--duration-base) var(--ease-standard), color var(--duration-base) var(--ease-standard); }
+  .bento-card { transition: border-color var(--duration-base) var(--ease-standard), transform var(--duration-transform-base) var(--ease-standard); }
+  .bento-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(90% 70% at 0% 0%, color-mix(in oklab, var(--color-primary) 14%, transparent), transparent 65%);
+    opacity: 0.7;
+    transition: opacity var(--duration-base) var(--ease-standard);
+  }
+  .bento-card:hover { border-color: var(--color-border-control); transform: translateY(-2px); }
+  .bento-card:hover::before { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    .device-bob, .device-bob-slow, .device-pop { animation: none; }
+    .bento-card:hover { transform: none; }
+  }
+}
+@keyframes device-bob {
+  from { transform: translateY(0); }
+  to { transform: translateY(-10px); }
+}
+@keyframes device-pop {
+  from { opacity: 0; transform: translateY(6px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
 /* Windows High Contrast: keep chip and card edges visible. */
 @media (forced-colors: active) {
   .chip, .card-edge { border: 1px solid CanvasText; }

@@ -19,18 +19,27 @@ interface Art {
   /** Ribbon: centre line y = a + b*x + c*sin(d*x + e), in 0..1 units; half-width w. */
   ribbon: [number, number, number, number, number, number];
   scale: number;
+  /** Colour set: "dark" for the dark theme (navy silk), "light" for the light theme (sky silk). */
+  palette?: "dark" | "light";
 }
+
+const PALETTES = {
+  dark: { deep: [0.01, 0.03, 0.085], mid: [0.035, 0.22, 0.52], sky: [0.24, 0.76, 0.98] },
+  light: { deep: [0.05, 0.33, 0.66], mid: [0.36, 0.7, 0.96], sky: [0.82, 0.95, 1.0] },
+} as const;
 
 const ARTS: Art[] = [
   { file: "silk-hero", width: 1400, height: 1600, seed: 1.7, angle: 0.9, ribbon: [0.86, -0.66, 0.12, 4.0, 0.6, 0.27], scale: 2.4 },
   { file: "silk-wave", width: 2400, height: 900, seed: 4.1, angle: 0.6, ribbon: [0.6, -0.12, 0.16, 5.2, 1.4, 0.24], scale: 1.6 },
   { file: "silk-orb", width: 1200, height: 1200, seed: 7.3, angle: 1.2, ribbon: [0.82, -0.62, 0.14, 3.2, 2.2, 0.3], scale: 2.8 },
 ];
+// Each piece again in the light palette, written as <name>-light.webp.
+for (const a of [...ARTS]) ARTS.push({ ...a, file: `${a.file}-light`, palette: "light" });
 
 const FRAG = `
 precision highp float;
 uniform vec2 res; uniform float seed; uniform float angle; uniform float scale;
-uniform vec3 rib0; uniform vec3 rib1;
+uniform vec3 rib0; uniform vec3 rib1; uniform vec3 uDeep; uniform vec3 uMid; uniform vec3 uSky;
 float centre(float x) { return rib0.x + rib0.y * x + rib0.z * sin(rib1.x * x + rib1.y); }
 float halfWidth(float x) { return rib1.z * (0.7 + 0.3 * sin(x * 4.3 + seed) + 0.12 * sin(x * 9.0 - seed)); }
 // Height of the cloth at uv. Folds run ALONG the ribbon: the fold phase depends on the normalised distance across
@@ -58,9 +67,9 @@ void main() {
   float spec = pow(r, 30.0);
   float sheen = pow(r, 5.0);
   float rim = pow(1.0 - clamp(n.z, 0.0, 1.0), 1.6);
-  vec3 deep = vec3(0.010, 0.030, 0.085);
-  vec3 mid = vec3(0.035, 0.22, 0.52);
-  vec3 sky = vec3(0.24, 0.76, 0.98);
+  vec3 deep = uDeep;
+  vec3 mid = uMid;
+  vec3 sky = uSky;
   vec3 col = mix(deep, mid, smoothstep(0.1, 1.0, ndl));
   col += mid * sheen * 0.9;
   col += sky * rim * 0.6;
@@ -112,13 +121,16 @@ for (const art of ARTS) {
       const [a, b, cc, d, e, w] = art.ribbon;
       gl.uniform3f(u("rib0"), a, b, cc);
       gl.uniform3f(u("rib1"), d, e, w);
+      gl.uniform3f(u("uDeep"), art.colors.deep[0] ?? 0, art.colors.deep[1] ?? 0, art.colors.deep[2] ?? 0);
+      gl.uniform3f(u("uMid"), art.colors.mid[0] ?? 0, art.colors.mid[1] ?? 0, art.colors.mid[2] ?? 0);
+      gl.uniform3f(u("uSky"), art.colors.sky[0] ?? 0, art.colors.sky[1] ?? 0, art.colors.sky[2] ?? 0);
       gl.viewport(0, 0, art.width, art.height);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       return c.toDataURL("image/webp", 0.86);
     },
-    { art, FRAG },
+    { art: { ...art, colors: PALETTES[art.palette ?? "dark"] }, FRAG },
   );
   writeFileSync(path.join(out, `${art.file}.webp`), Buffer.from(dataUrl.split(",")[1] ?? "", "base64"));
   if (process.env.SILK_PREVIEW) {
