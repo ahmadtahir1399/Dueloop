@@ -28,7 +28,7 @@ export function OnboardingForm({ zones, currencies, defaultZone }: { zones: stri
     schema: onboardingSchema,
     action: createBusiness,
     initial: {},
-    defaultValues: { name: "", timezone: defaultZone, currency: "", quietStart: "20", quietEnd: "9" },
+    defaultValues: { name: "", timezone: defaultZone, currency: "USD", quietStart: "20", quietEnd: "9" },
     id: "onboarding",
     onInvalid: (errors) => {
       const first = ONBOARDING_STEP_FIELDS.flat().find((f) => errors[f]);
@@ -72,7 +72,7 @@ export function OnboardingForm({ zones, currencies, defaultZone }: { zones: stri
             <RhfCombobox control={form.control} name="timezone" field={a} options={zones.map((z) => ({ value: z, label: z }))} searchLabel="Search time zones" />
           )}
         </Field>
-        <Field id="currency" label="Main currency" help="Search by code or name, like PKR or rupee." error={e.currency?.message as string | undefined}>
+        <Field id="currency" label="Main currency" help="Search by code or name, like USD or dollar." error={e.currency?.message as string | undefined}>
           {(a) => <RhfCombobox control={form.control} name="currency" field={a} options={currencies} placeholder="Choose a currency" searchLabel="Search currencies" />}
         </Field>
         <div className="grid grid-cols-2 gap-4">

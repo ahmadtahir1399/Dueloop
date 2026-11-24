@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { buttonVariants } from "@/components/ui/button";
 import { Wordmark } from "@/components/ui/wordmark";
 import { AppFrame } from "@/features/landing/app-frame";
-import { Benefits } from "@/features/landing/benefits";
+import { Features } from "@/features/landing/features";
 import { COPY } from "@/features/landing/copy";
 import { LandingHeader } from "@/features/landing/landing-header";
 import { StoryWrapper } from "@/features/landing/story";
@@ -13,8 +13,8 @@ import { cn } from "cn";
 /**
  * S32 Landing page (§4.9). Signed-in visitors go to Overview (§10.2 item 7, the existing session check). Every
  * call to action is a link (no forms). Pricing is not rendered (Q18); legal links only if they exist (Q19: none).
- * Look (2026-11-24, after the taste-skill rules): neutral page, one accent, sentence-case labels, solid buttons,
- * the product shown as itself (a live app window), no decorative icons, badges, gradients or glows. Light and dark.
+ * Look (2026-11-25): neutral page and one accent; the product shown as itself (a live app window) and a feature grid
+ * whose cards each animate one real behaviour (Supabase-style line illustrations). Light and dark; examples in USD.
  * No logos, statistics or testimonials.
  */
 export default async function LandingPage() {
@@ -59,7 +59,7 @@ export default async function LandingPage() {
           </div>
         </section>
 
-        <Benefits />
+        <Features />
 
         <StoryWrapper hero={intro} steps={COPY.steps} />
 
@@ -77,36 +77,6 @@ export default async function LandingPage() {
               ))}
             </ul>
             <p className="t-body-md text-ink-muted">{COPY.safetyInline.join(", ")}.</p>
-          </div>
-        </section>
-
-        <section id="payments" aria-labelledby="payments-h" className="border-t border-line">
-          <div className="mx-auto grid max-w-(--content-max) grid-cols-1 items-center gap-12 gutter pt-28 pb-20 md:pt-32 lg:grid-cols-12 [&>*]:min-w-0">
-            <div className="grid gap-4 lg:col-span-6">
-              <h2 id="payments-h" tabIndex={-1} className="t-display-lg">
-                {COPY.paymentsH2}
-              </h2>
-              <p className="t-body-lg max-w-[56ch] text-ink-muted">{COPY.paymentsBody}</p>
-            </div>
-            <figure className="grid gap-5 rounded-xl border border-line bg-panel p-6 lg:col-span-5 lg:col-start-8" aria-label="Example: every receipt balances">
-              <p className="t-label">Every receipt balances</p>
-              <div className="grid grid-cols-[auto_auto_auto_auto_auto] items-end justify-start gap-x-2 gap-y-1 tabular-nums sm:gap-x-3 [&>.fig]:t-heading-md sm:[&>.fig]:t-heading-lg">
-                <span className="t-caption text-ink-muted">Received</span>
-                <span />
-                <span className="t-caption text-ink-muted">Applied</span>
-                <span />
-                <span className="t-caption text-ink-muted">Credit</span>
-                <span className="fig">12,400.00</span>
-                <span className="t-heading-md text-ink-muted">=</span>
-                <span className="fig">12,400.00</span>
-                <span className="t-heading-md text-ink-muted">+</span>
-                <span className="fig">0.00</span>
-              </div>
-              <p className="flex items-center gap-2 t-body-sm text-ink">
-                <span aria-hidden="true" className="size-1.5 rounded-full bg-success-ink" /> Paid
-              </p>
-              <figcaption className="t-caption text-ink-muted">Example figures.</figcaption>
-            </figure>
           </div>
         </section>
 

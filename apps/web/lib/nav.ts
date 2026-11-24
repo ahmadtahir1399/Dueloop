@@ -4,7 +4,7 @@ import { can, type PermissionId, type Role } from "@dueloop/authz";
 
 export type CounterKey = "approvals" | "tasks" | "unknownMessages" | "proofs";
 export type NavGroup = "daily" | "decisions" | "setup";
-export type NavIcon = "overview" | "invoices" | "customers" | "inbox" | "approvals" | "tasks" | "proofs" | "unknown" | "import" | "settings";
+export type NavIcon = "overview" | "invoices" | "customers" | "inbox" | "approvals" | "tasks" | "proofs" | "unknown" | "import" | "settings" | "guides";
 
 export interface NavItem {
   href: string;
@@ -28,6 +28,7 @@ export const NAV: readonly NavItem[] = [
   { href: "/messages", label: "Unknown sends", permission: "messages.reconcile", group: "decisions", icon: "unknown", counter: "unknownMessages" },
   { href: "/import", label: "Import", permission: "import.run", group: "setup", icon: "import" },
   { href: "/settings", label: "Settings", permission: "settings.view", group: "setup", icon: "settings" },
+  { href: "/guides", label: "Guides", permission: "overview.view", group: "setup", icon: "guides" },
 ];
 
 export function navFor(role: Role): NavItem[] {

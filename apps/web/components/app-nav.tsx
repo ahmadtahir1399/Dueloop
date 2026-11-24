@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
+  BookOpen,
   ClipboardList,
   FileCheck,
   Inbox,
@@ -39,6 +40,7 @@ const ICONS: Record<NavIcon, LucideIcon> = {
   unknown: TriangleAlert,
   import: Upload,
   settings: Settings,
+  guides: BookOpen,
 };
 
 /** Role-aware links (the server filters them by the role matrix). Counters are hints, never authority. */

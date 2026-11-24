@@ -8,9 +8,9 @@ import { Wordmark } from "@/components/ui/wordmark";
 import { cn } from "cn";
 
 const LINKS = [
+  { href: "#features", label: "Features" },
   { href: "#how", label: "How it works" },
   { href: "#safety", label: "Safety" },
-  { href: "#payments", label: "Payments" },
   { href: "#faq", label: "FAQ" },
 ];
 

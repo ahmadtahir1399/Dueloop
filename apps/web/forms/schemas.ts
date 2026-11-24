@@ -28,7 +28,7 @@ const hour = z.string().regex(/^([01]?\d|2[0-3])$/, { error: "Choose an hour." }
 export const onboardingSchema = z.object({
   name: z.string().trim().min(1, { error: "Enter business name." }).max(200, { error: tooLong(200) }),
   timezone: z.string().refine(isIanaZone, { error: "Choose a time zone from the list." }),
-  currency: z.string().trim().regex(/^[A-Za-z]{3}$/, { error: "Use a 3-letter currency code, like PKR." }),
+  currency: z.string().trim().regex(/^[A-Za-z]{3}$/, { error: "Use a 3-letter currency code, like USD." }),
   quietStart: hour,
   quietEnd: hour,
 });

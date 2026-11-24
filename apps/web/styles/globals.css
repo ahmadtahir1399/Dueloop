@@ -176,11 +176,11 @@
 
 /* Type scale (§3.2). Display face only for page titles, KPI figures, the auth hero and empty-state titles. */
 @layer components {
-  .t-display-2xl { font-family: var(--font-family-display); font-size: var(--text-display-2xl); line-height: 1.0; font-weight: 700; letter-spacing: -0.03em; }
-  .t-display-xl { font-family: var(--font-family-display); font-size: var(--text-display-xl); line-height: 1.05; font-weight: 700; letter-spacing: -0.025em; }
-  .t-display-lg { font-family: var(--font-family-display); font-size: var(--text-display-lg); line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; }
-  .t-display-md { font-family: var(--font-family-display); font-size: var(--text-display-md); line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-  .t-heading-lg { font-family: var(--font-family-display); font-size: var(--text-heading-lg); line-height: 1.25; font-weight: 650; letter-spacing: -0.01em; }
+  .t-display-2xl { font-family: var(--font-family-display); font-size: var(--text-display-2xl); line-height: 1.05; font-weight: 500; letter-spacing: -0.035em; }
+  .t-display-xl { font-family: var(--font-family-display); font-size: var(--text-display-xl); line-height: 1.08; font-weight: 500; letter-spacing: -0.03em; }
+  .t-display-lg { font-family: var(--font-family-display); font-size: var(--text-display-lg); line-height: 1.12; font-weight: 500; letter-spacing: -0.025em; }
+  .t-display-md { font-family: var(--font-family-display); font-size: var(--text-display-md); line-height: 1.15; font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .t-heading-lg { font-family: var(--font-family-display); font-size: var(--text-heading-lg); line-height: 1.25; font-weight: 550; letter-spacing: -0.012em; }
   .t-heading-md { font-size: var(--text-heading-md); line-height: 1.3; font-weight: 600; letter-spacing: -0.005em; }
   .t-heading-sm { font-size: var(--text-heading-sm); line-height: 1.35; font-weight: 600; }
   .t-body-lg { font-size: var(--text-body-lg); line-height: 1.6; }
@@ -258,6 +258,120 @@
 /* A live "neon" dot (sending on, waiting work). Decorative: the text beside it carries the meaning. */
 @utility glow-neon {
   box-shadow: var(--glow-accent);
+}
+
+/* Feature grid (features/landing/features.tsx). One quiet loop per card, in the Supabase manner. Every animated
+ * element has class feat-anim; the grid pauses them off screen and with its Pause button, and reduced motion shows the
+ * final frame (base styles below are those frames). Colours come from tokens only. */
+@layer components {
+  .feat-card { transition: border-color var(--duration-base) var(--ease-standard); }
+  .feat-card:hover { border-color: var(--color-border-strong); }
+  .feat-grid[data-inview="false"] .feat-anim,
+  .feat-grid[data-paused="true"] .feat-anim { animation-play-state: paused; }
+
+  .feat-travel { left: 8%; animation: feat-travel 8s linear infinite; }
+  .feat-node { animation: feat-node 8s var(--ease-standard) infinite; }
+
+  .feat-cursor { right: 0.75rem; top: 5.25rem; opacity: 0; animation: feat-cursor 6s var(--ease-standard) infinite; }
+  .feat-press { animation: feat-press 6s var(--ease-standard) infinite; }
+  .feat-sent { opacity: 0; animation: feat-sent 6s var(--ease-standard) infinite; }
+  .feat-q1 { animation: feat-q1 6s var(--ease-standard) infinite; }
+  .feat-q2, .feat-q3 { animation: feat-q-up 6s var(--ease-standard) infinite; }
+
+  .feat-row { animation: feat-row 6s var(--ease-standard) infinite; }
+
+  .feat-typing { opacity: 0; animation: feat-typing 6s var(--ease-standard) infinite; }
+  .feat-dot { animation: feat-dot 1s var(--ease-standard) infinite; }
+  .feat-plan { animation: feat-plan 6s var(--ease-standard) infinite; }
+  .feat-drift { animation: feat-drift 9s var(--ease-standard) infinite alternate; }
+
+  .feat-log { animation: feat-log 18s linear infinite; }
+
+  .feat-grid[data-inview="false"] .feat-fill { transform: scaleX(0); }
+  .feat-grid[data-inview="true"] .feat-fill { animation: feat-fill 1.1s var(--ease-enter) both; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .feat-anim { animation: none !important; }
+    .feat-grid .feat-fill { transform: none; }
+    .feat-pause { display: none; }
+  }
+}
+@keyframes feat-travel {
+  0% { left: 8%; opacity: 0; }
+  3% { opacity: 1; }
+  20% { left: 34%; }
+  26% { left: 42%; }
+  52% { left: 58%; }
+  60% { left: 66%; }
+  82.5% { left: 90%; }
+  95% { left: 90%; opacity: 1; }
+  100% { left: 90%; opacity: 0; }
+}
+@keyframes feat-node {
+  0% { background-color: var(--color-surface); border-color: var(--color-border-strong); transform: scale(1); }
+  4% { background-color: var(--color-primary); border-color: var(--color-primary); transform: scale(1.35); }
+  14% { background-color: var(--color-primary); border-color: var(--color-primary); transform: scale(1); }
+  45%, 100% { background-color: var(--color-surface); border-color: var(--color-border-strong); transform: scale(1); }
+}
+@keyframes feat-cursor {
+  0% { opacity: 0; transform: translate(48px, 64px); }
+  12% { opacity: 1; }
+  40% { opacity: 1; transform: translate(0, 0); }
+  46% { transform: translate(0, 2px); }
+  60% { opacity: 1; transform: translate(10px, 18px); }
+  72%, 100% { opacity: 0; transform: translate(28px, 54px); }
+}
+@keyframes feat-press {
+  0%, 40% { transform: scale(1); }
+  44% { transform: scale(0.94); background-color: var(--color-primary-active); }
+  50%, 100% { transform: scale(1); }
+}
+@keyframes feat-sent {
+  0%, 44% { opacity: 0; }
+  48%, 60% { opacity: 1; }
+  66%, 100% { opacity: 0; }
+}
+@keyframes feat-q1 {
+  0%, 58% { opacity: 1; transform: translateY(0); }
+  70% { opacity: 0; transform: translateY(-14px); }
+  90% { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes feat-q-up {
+  0%, 60% { transform: translateY(0); }
+  72%, 90% { transform: translateY(-14px); }
+  100% { transform: translateY(0); }
+}
+@keyframes feat-row {
+  0% { background-color: transparent; }
+  5% { background-color: var(--color-primary-soft); }
+  18%, 100% { background-color: transparent; }
+}
+@keyframes feat-typing {
+  0%, 8% { opacity: 0; }
+  12%, 42% { opacity: 1; }
+  48%, 100% { opacity: 0; }
+}
+@keyframes feat-dot {
+  0%, 100% { transform: translateY(0); opacity: 0.5; }
+  50% { transform: translateY(-3px); opacity: 1; }
+}
+@keyframes feat-plan {
+  0%, 46% { opacity: 0; transform: translateY(4px); }
+  54%, 92% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(0); }
+}
+@keyframes feat-drift {
+  from { transform: translate(-36px, -6px); }
+  to { transform: translate(24px, -28px); }
+}
+@keyframes feat-log {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+@keyframes feat-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
 /* App window (features/landing/app-frame.tsx): a new event line fades in once; nothing else moves. */

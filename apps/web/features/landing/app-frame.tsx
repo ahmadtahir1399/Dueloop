@@ -18,12 +18,12 @@ interface Row {
 }
 
 const START: Row[] = [
-  { id: "INV-1042", who: "Customer A", amount: 48_500, status: "approval", note: "Firm reminder waits for you" },
-  { id: "INV-1039", who: "Customer B", amount: 12_000, status: "promised", note: "Promised for 30 Nov" },
-  { id: "INV-1031", who: "Customer C", amount: 7_250, status: "overdue", note: "3 days late" },
-  { id: "INV-1027", who: "Customer D", amount: 22_400, status: "paid", note: "Receipt sent" },
+  { id: "INV-1042", who: "Customer A", amount: 485_000, status: "approval", note: "Firm reminder waits for you" },
+  { id: "INV-1039", who: "Customer B", amount: 120_000, status: "promised", note: "Promised for 30 Nov" },
+  { id: "INV-1031", who: "Customer C", amount: 72_500, status: "overdue", note: "3 days late" },
+  { id: "INV-1027", who: "Customer D", amount: 224_000, status: "paid", note: "Receipt sent" },
 ];
-const START_COLLECTED = 22_400;
+const START_COLLECTED = 224_000;
 
 const set = (rows: Row[], id: string, status: Status, note: string) => rows.map((r) => (r.id === id ? { ...r, status, note } : r));
 
@@ -36,7 +36,7 @@ const BEATS: Beat[] = [
   { text: "Reminder sent to Customer C by email", apply: (r) => set(r, "INV-1031", "reminded", "Reminded at 10:02") },
   { text: "Customer C replied: “Paying on Friday”", apply: (r) => r },
   { text: "Promise recorded for Friday; reminders pause", apply: (r) => set(r, "INV-1031", "promised", "Promised for Friday") },
-  { text: "Stripe confirmed PKR 12,000 from Customer B", apply: (r) => set(r, "INV-1039", "paid", "Receipt sent"), collected: 12_000 },
+  { text: "Stripe confirmed $1,200.00 from Customer B", apply: (r) => set(r, "INV-1039", "paid", "Receipt sent"), collected: 120_000 },
 ];
 
 const STATUS: Record<Status, { label: string; dot: string }> = {
@@ -48,7 +48,9 @@ const STATUS: Record<Status, { label: string; dot: string }> = {
   approval: { label: "Needs approval", dot: "bg-warning-ink" },
 };
 
-const pkr = (n: number) => `PKR ${n.toLocaleString("en-US")}`;
+/** Amounts are integer cents (minor units), formatted as US dollars. */
+const USD = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+const usd = (cents: number) => USD.format(cents / 100);
 
 export function AppFrame({ live = false, className }: { live?: boolean; className?: string }) {
   const wrap = useRef<HTMLDivElement>(null);
@@ -96,13 +98,13 @@ export function AppFrame({ live = false, className }: { live?: boolean; classNam
       <div aria-hidden="true" className="overflow-hidden rounded-xl border border-line bg-panel text-left select-none">
         <div className="flex items-center gap-3 border-b border-line px-4 py-3">
           <span className="t-body-sm font-semibold text-ink">Overview</span>
-          <span className="t-caption text-ink-muted">Demo business · PKR</span>
+          <span className="t-caption text-ink-muted">Demo business · USD</span>
           <span className="ml-auto t-caption text-ink-muted">Sending on</span>
         </div>
         <div className="grid grid-cols-3 border-b border-line">
           {[
-            { k: "Open balance", v: pkr(open) },
-            { k: "Collected this month", v: pkr(collected) },
+            { k: "Open balance", v: usd(open) },
+            { k: "Collected this month", v: usd(collected) },
             { k: "Waiting for you", v: `${waiting} approval${waiting === 1 ? "" : "s"}` },
           ].map((m, i) => (
             <div key={m.k} className={cn("grid gap-1 px-4 py-3", i > 0 && "border-l border-line")}>
@@ -129,7 +131,7 @@ export function AppFrame({ live = false, className }: { live?: boolean; classNam
                   Approve
                 </button>
               ) : (
-                <span className="t-body-sm text-ink tabular-nums">{pkr(r.amount)}</span>
+                <span className="t-body-sm text-ink tabular-nums">{usd(r.amount)}</span>
               )}
             </li>
           ))}
