@@ -5,10 +5,9 @@
 // data-beat for tests. Scroll → a continuous beat in a ref (rAF-throttled, no React render per frame); React state
 // changes only when the integer beat changes. The canvas mounts after first idle, never under reduced motion.
 import dynamic from "next/dynamic";
-import { Pause, Play } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { beatFromBlocks } from "./three/keyframes";
-import { decideTier, readTierInputs, readUserOff, writeUserOff, type Tier } from "./three/tier";
+import { decideTier, readTierInputs, writeUserOff, type Tier } from "./three/tier";
 import { LoopStill } from "./loop-still";
 import { cn } from "cn";
 
@@ -31,7 +30,6 @@ export function StoryWrapper({ hero, steps }: { hero: React.ReactNode; steps: re
   const invalidateRef = useRef<() => void>(() => {});
   const [beat, setBeat] = useState(0);
   const [tier, setTier] = useState<Tier | null>(null);
-  const [paused, setPaused] = useState(false);
 
   const [visible, setVisible] = useState(true);
   const [ready, setReady] = useState(false);
@@ -40,9 +38,11 @@ export function StoryWrapper({ hero, steps }: { hero: React.ReactNode; steps: re
   // Tier: decided once, after first idle (H1 stays the LCP element; the still holds the space).
   useEffect(() => {
     const decide = () => {
-      const t = decideTier(readTierInputs());
+      // The on-stage pause control was removed (2026-11-25); a "motion off" choice saved by it earlier would leave the
+      // stage on stills with no way back, so it is cleared and ignored. Reduced motion still gets the stills.
+      writeUserOff(false);
+      const t = decideTier({ ...readTierInputs(), userOff: false });
       setTier(t);
-      setPaused(false);
       if (t > 0) setMount(true);
     };
     const w = window as Window & { requestIdleCallback?: (cb: () => void) => number };
@@ -95,14 +95,9 @@ export function StoryWrapper({ hero, steps }: { hero: React.ReactNode; steps: re
 
   const drop = useCallback(() => setTier((t) => (t === 2 ? 1 : 0)), []);
   const lost = useCallback(() => setTier(0), []);
-  const togglePause = () => {
-    const next = !paused;
-    setPaused(next);
-    writeUserOff(next);
-  };
 
   const live = tier === 1 || tier === 2;
-  const state = !live ? "static" : paused ? "paused" : "running";
+  const state = !live ? "static" : "running";
 
   return (
     <section
@@ -191,7 +186,7 @@ export function StoryWrapper({ hero, steps }: { hero: React.ReactNode; steps: re
                 onInvalidate={(fn) => {
                   invalidateRef.current = fn;
                 }}
-                paused={paused}
+                paused={false}
                 visible={visible}
                 onFirstFrame={() => setReady(true)}
                 onTierDrop={drop}
@@ -206,31 +201,6 @@ export function StoryWrapper({ hero, steps }: { hero: React.ReactNode; steps: re
               <span className="text-ink">{beat === 0 ? "The invoice loop" : steps[beat - 1]?.title}</span>
             </span>
           </div>
-          <div aria-hidden="true" className="pointer-events-none absolute bottom-6 left-1/2 z-(--z-raised) flex -translate-x-1/2 gap-1.5">
-            {steps.map((st, i) => (
-              <span
-                key={st.title}
-                className={cn("h-1.5 rounded-full transition-all duration-500 ease-(--ease-standard)", i + 1 === beat ? "w-7 bg-brand" : i + 1 < beat ? "w-1.5 bg-brand/60" : "w-1.5 bg-line-strong")}
-              />
-            ))}
-          </div>
-          {tier !== null ? (
-            <button
-              type="button"
-              onClick={live ? togglePause : () => {
-                writeUserOff(false);
-                const t = decideTier({ ...readTierInputs(), userOff: false });
-                setTier(t);
-                if (t > 0) setMount(true);
-              }}
-              aria-pressed={live ? paused : undefined}
-              disabled={!live && !readUserOff()}
-              className="press absolute right-3 bottom-3 z-(--z-raised) inline-flex min-h-11 items-center gap-2 rounded-full bg-inverse-raised px-4 t-caption font-semibold text-ink-inverse hover:brightness-110 disabled:opacity-80"
-            >
-              {live && !paused ? <Pause aria-hidden="true" className="size-4" /> : <Play aria-hidden="true" className="size-4" />}
-              {live ? (paused ? "Play animation" : "Pause animation") : "Animation off"}
-            </button>
-          ) : null}
         </div>
       </div>
     </section>

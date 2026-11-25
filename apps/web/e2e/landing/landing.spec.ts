@@ -70,20 +70,6 @@ test.describe("desktop (Tier 2)", () => {
     }
     for (let b = 7; b >= 0; b--) await scrollToBeat(page, b);
   });
-
-  test("D17: pause stops the motion and is remembered", async ({ page }) => {
-    await page.goto("/");
-    await expect(page.locator(".stage")).toHaveAttribute("data-3d-state", "running", { timeout: 30_000 });
-    await page.getByRole("button", { name: "Pause animation" }).click();
-    await expect(page.locator(".stage")).toHaveAttribute("data-3d-state", "paused");
-    await page.waitForTimeout(500);
-    const a = await page.locator(".stage").screenshot();
-    await page.waitForTimeout(1000);
-    const b = await page.locator(".stage").screenshot();
-    expect(a.equals(b)).toBe(true);
-    await page.reload();
-    await expect(page.locator(".stage")).toHaveAttribute("data-3d-state", "static", { timeout: 30_000 });
-  });
 });
 
 test.describe("fallbacks (D18)", () => {
