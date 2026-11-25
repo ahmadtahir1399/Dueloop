@@ -309,3 +309,13 @@
   .chip, .card-edge { border: 1px solid CanvasText; }
 }
 
+/* ---- Landing story (S32): "From import to paid in seven steps", scroll-driven 3D stage ---- */
+@layer components {
+  .story { background: var(--color-bg); }
+  .still { transition: opacity var(--duration-fast) var(--ease-standard); }
+  .canvas-fade { transition: opacity var(--duration-slow) var(--ease-standard); }
+  .story-card { transition: opacity var(--duration-base) var(--ease-standard), transform var(--duration-transform-base) var(--ease-standard), border-color var(--duration-base) var(--ease-standard); }
+  @media (prefers-reduced-motion: reduce) {
+    .still, .canvas-fade { transition: none; }
+  }
+}

@@ -6,7 +6,7 @@ import { AppFrame } from "@/features/landing/app-frame";
 import { Features } from "@/features/landing/features";
 import { COPY } from "@/features/landing/copy";
 import { LandingHeader } from "@/features/landing/landing-header";
-import { Steps } from "@/features/landing/steps";
+import { StoryWrapper } from "@/features/landing/story";
 import { createClient } from "@/lib/supabase/server";
 import { cn } from "cn";
 
@@ -21,6 +21,17 @@ export default async function LandingPage() {
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();
   if (data?.claims) redirect("/overview");
+
+  const intro = (
+    <>
+      <h2 id="how" tabIndex={-1} className="t-display-lg max-w-[18ch]">
+        <span className="text-ink-muted">From import to paid</span>
+        <br />
+        <span className="text-ink">in seven steps</span>
+      </h2>
+      <p className="t-body-lg max-w-[46ch] text-ink-muted">Scroll through the loop. Each step plays as it happens in the app.</p>
+    </>
+  );
 
   return (
     <div className="min-h-svh bg-canvas text-ink">
@@ -52,7 +63,7 @@ export default async function LandingPage() {
 
         <Features />
 
-        <Steps />
+        <StoryWrapper hero={intro} steps={COPY.steps} />
 
         <section id="safety" aria-labelledby="safety-h" className="border-t border-line">
           <div className="mx-auto grid max-w-(--content-max) gap-12 gutter pt-28 pb-20 md:pt-32">
