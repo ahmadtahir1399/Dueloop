@@ -41,23 +41,23 @@ export default async function LandingPage() {
       <LandingHeader />
       <main id="main" tabIndex={-1} className="outline-none">
         <section id="top" aria-labelledby="hero-h" className="border-b border-line">
-          <div className="mx-auto grid max-w-(--content-max) items-center gap-12 gutter pt-28 pb-16 lg:grid-cols-12 lg:gap-10 lg:pt-36 lg:pb-24">
-            <div className="grid content-center gap-6 lg:col-span-5">
-              <h1 id="hero-h" className="t-display-xl max-w-[14ch] text-ink">
-                {COPY.h1}
-              </h1>
-              <p className="t-body-lg max-w-[46ch] text-ink-muted">{COPY.sub}</p>
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
-                <Link href="/sign-up" className={cn(buttonVariants({ size: "lg" }), "w-full sm:w-auto")}>
-                  {COPY.primaryCta}
-                </Link>
-                <a href="#how" className="inline-flex min-h-11 items-center justify-center t-body-md font-semibold text-link underline-offset-4 hover:underline">
-                  {COPY.secondaryCta}
-                </a>
-              </div>
-              <p className="t-body-sm text-ink-muted">Email and WhatsApp reminders. Payments go through your own Stripe account. {COPY.trust.split(". ")[0]}.</p>
+          <div className="mx-auto grid max-w-(--content-max) justify-items-center gap-7 gutter pt-32 text-center lg:pt-44">
+            <h1 id="hero-h" className="t-display-2xl max-w-[17ch] text-ink">
+              {COPY.h1}
+            </h1>
+            <p className="t-body-lg max-w-[54ch] text-ink-muted">{COPY.sub}</p>
+            <div className="flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row sm:gap-6">
+              <Link href="/sign-up" className={cn(buttonVariants({ size: "lg" }), "w-full sm:w-auto")}>
+                {COPY.primaryCta}
+              </Link>
+              <a href="#how" className="inline-flex min-h-11 items-center justify-center t-body-md font-semibold text-link underline-offset-4 hover:underline">
+                {COPY.secondaryCta}
+              </a>
             </div>
-            <AppFrame live className="lg:col-span-7" />
+            <p className="t-body-sm text-ink-muted">Email and WhatsApp · your own Stripe account · no card details pass through Dueloop</p>
+          </div>
+          <div className="mx-auto max-w-5xl gutter pt-16 pb-20 lg:pt-20 lg:pb-28">
+            <AppFrame live />
           </div>
         </section>
 

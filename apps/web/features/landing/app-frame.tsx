@@ -79,9 +79,9 @@ function Window() {
         <Wallet strokeWidth={1.5} className="size-4" />
       </div>
       <div className="min-w-0">
-        <div className="flex items-center gap-3 border-b border-line px-4 py-2.5">
+        <div className="flex items-center gap-3 border-b border-line px-5 py-3">
           <span className="t-body-sm font-semibold text-ink">Overview</span>
-          <span className="hidden min-w-0 flex-1 items-center gap-2 rounded-md border border-line px-2 py-1 t-caption text-ink-muted sm:flex">
+          <span className="hidden min-w-0 max-w-xs flex-1 items-center gap-2 rounded-md border border-line px-2.5 py-1.5 t-caption text-ink-muted sm:flex">
             <Search strokeWidth={1.5} className="size-3.5 shrink-0" /> <span className="truncate">Search invoices</span>
           </span>
           <Status tone="ok" className="ml-auto shrink-0">
@@ -90,27 +90,27 @@ function Window() {
         </div>
 
         <div className="grid grid-cols-3 border-b border-line">
-          <div className="grid gap-0.5 px-4 py-3">
+          <div className="grid gap-1 px-5 py-4">
             <span className="t-caption text-ink-muted">Open balance</span>
             <span className="text-[1.0625rem] font-semibold text-ink tabular-nums">{usd(open)}</span>
           </div>
-          <div className="grid gap-0.5 border-l border-line px-4 py-3">
+          <div className="grid gap-1 border-l border-line px-5 py-4">
             <span className="t-caption text-ink-muted">Collected this month</span>
             <span className={cn("text-[1.0625rem] font-semibold tabular-nums transition-colors duration-500", s === 6 ? "text-success-ink" : "text-ink")}>{usd(collected)}</span>
           </div>
-          <div className="grid gap-0.5 border-l border-line px-4 py-3">
+          <div className="grid gap-1 border-l border-line px-5 py-4">
             <span className="t-caption text-ink-muted">Waiting for you</span>
             <span className="text-[1.0625rem] font-semibold text-ink tabular-nums">{waiting ? "1 approval" : "Nothing"}</span>
           </div>
         </div>
 
-        <div className="grid grid-cols-[minmax(0,1fr)_7.5rem] border-b border-line max-sm:grid-cols-1">
+        <div className="grid grid-cols-[minmax(0,1fr)_10rem] border-b border-line max-md:grid-cols-1">
           <ul className="min-w-0 divide-y divide-line">
             {rows.map((r) => (
               <li
                 key={r.id}
                 className={cn(
-                  "relative grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-2.5 transition-colors duration-500",
+                  "relative grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 py-3.5 transition-colors duration-500",
                   r.fresh && "feat-in bg-brand-soft/40",
                   r.tone === "busy" && "bg-brand-soft/40",
                   r.id === "INV-1039" && s === 6 && "bg-success-soft/50",
@@ -136,7 +136,7 @@ function Window() {
               </li>
             ))}
           </ul>
-          <div className="grid content-end gap-2 border-l border-line p-3 max-sm:hidden">
+          <div className="grid content-end gap-3 border-l border-line p-5 max-md:hidden">
             <span className="t-caption text-ink-muted">Last 7 days</span>
             <div className="flex h-24 items-end gap-1.5">
               {BARS.map((h, i) => (
@@ -147,7 +147,7 @@ function Window() {
           </div>
         </div>
 
-        <div className="flex min-h-10 items-center px-4 py-2 t-caption text-ink-muted">Checked again right before every send: balance, consent, quiet hours, budget.</div>
+        <div className="flex min-h-11 items-center px-5 py-2.5 t-caption text-ink-muted">Checked again right before every send: balance, consent, quiet hours, budget.</div>
       </div>
 
       <div className={cn("absolute right-3 bottom-12 flex max-w-[16rem] items-center gap-2.5 rounded-lg border border-line bg-panel px-3 py-2.5 shadow-elev-3 transition-all duration-400 ease-(--ease-standard)", toast ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0")}>
@@ -161,7 +161,7 @@ function Window() {
 
       <Cursor
         className={cn(
-          "top-[8.6rem] right-6 transition-all duration-700 ease-(--ease-standard) sm:right-[8.4rem]",
+          "top-[9.7rem] right-7 transition-all duration-700 ease-(--ease-standard) md:right-[11.4rem]",
           s === 3 || s === 4 ? "translate-x-0 translate-y-0 opacity-100" : "translate-x-16 translate-y-16 opacity-0",
         )}
       />
@@ -179,7 +179,7 @@ export function AppFrame({ live = false, className }: { live?: boolean; classNam
         </div>
       </MotionCtx.Provider>
       {live && !reduce ? (
-        <button type="button" onClick={() => setPaused((p) => !p)} aria-pressed={paused} className="justify-self-start t-caption font-medium text-ink-muted underline-offset-4 hover:text-ink hover:underline">
+        <button type="button" onClick={() => setPaused((p) => !p)} aria-pressed={paused} className="justify-self-center t-caption font-medium text-ink-muted underline-offset-4 hover:text-ink hover:underline">
           {paused ? "Play demo" : "Pause demo"}
         </button>
       ) : null}
