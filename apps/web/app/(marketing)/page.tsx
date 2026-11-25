@@ -6,7 +6,7 @@ import { AppFrame } from "@/features/landing/app-frame";
 import { Features } from "@/features/landing/features";
 import { COPY } from "@/features/landing/copy";
 import { LandingHeader } from "@/features/landing/landing-header";
-import { StoryWrapper } from "@/features/landing/story";
+import { Steps } from "@/features/landing/steps";
 import { createClient } from "@/lib/supabase/server";
 import { cn } from "cn";
 
@@ -21,15 +21,6 @@ export default async function LandingPage() {
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();
   if (data?.claims) redirect("/overview");
-
-  const intro = (
-    <>
-      <h2 id="how" tabIndex={-1} className="t-display-lg max-w-[16ch] text-ink">
-        From import to paid in seven steps
-      </h2>
-      <p className="t-body-lg max-w-[52ch] text-ink-muted">Each step is a rule you can read. Every decision about money stays with a person.</p>
-    </>
-  );
 
   return (
     <div className="min-h-svh bg-canvas text-ink">
@@ -61,7 +52,7 @@ export default async function LandingPage() {
 
         <Features />
 
-        <StoryWrapper hero={intro} steps={COPY.steps} />
+        <Steps />
 
         <section id="safety" aria-labelledby="safety-h" className="border-t border-line">
           <div className="mx-auto grid max-w-(--content-max) gap-12 gutter pt-28 pb-20 md:pt-32">

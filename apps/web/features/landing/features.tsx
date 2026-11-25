@@ -7,84 +7,11 @@
 // (aria-hidden; buttons inside are tabIndex -1) and uses example data in US dollars. No style attributes: every
 // changing position or width comes from a fixed set of classes (the nonce-only CSP blocks inline styles).
 import { BadgeCheck, CalendarClock, Check, CreditCard, FileSpreadsheet, Hand, Loader2, MessagesSquare, MoonStar, Power, Scale, Sparkles, Sun } from "lucide-react";
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { MotionCtx, Status, useCount, useLoop, useMotion, useMotionRoot, usd, type Tone } from "./motion";
 import { cn } from "cn";
 
-/* ---------- motion plumbing ---------- */
-
-interface Motion {
-  running: boolean;
-  still: boolean;
-}
-const MotionCtx = createContext<Motion>({ running: false, still: true });
-
-/** Steps through `durations` (ms each) in a loop while running; holds while paused; `still` returns the last step. */
-function useLoop(durations: readonly number[]): number {
-  const { running, still } = useContext(MotionCtx);
-  const [step, setStep] = useState(0);
-  useEffect(() => {
-    if (still || !running) return;
-    const id = window.setTimeout(() => setStep((s) => (s + 1) % durations.length), durations[step] ?? 1000);
-    return () => window.clearTimeout(id);
-  }, [step, running, still, durations]);
-  return still ? durations.length - 1 : step;
-}
-
-/** A number that eases to its target (count-up), or jumps when motion is still. */
-function useCount(target: number, ms = 700): number {
-  const { still } = useContext(MotionCtx);
-  const [shown, setShown] = useState(target);
-  const from = useRef(target);
-  useEffect(() => {
-    if (still) {
-      from.current = target;
-      setShown(target);
-      return;
-    }
-    const start = performance.now();
-    const a = from.current;
-    let raf = 0;
-    const tick = (t: number) => {
-      const k = Math.min(1, (t - start) / ms);
-      setShown(Math.round(a + (target - a) * (1 - (1 - k) ** 3)));
-      if (k < 1) raf = requestAnimationFrame(tick);
-      else from.current = target;
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [target, ms, still]);
-  return shown;
-}
-
-const USD = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
-const usd = (cents: number) => USD.format(cents / 100);
-
 /* ---------- shared bits ---------- */
-
-type Tone = "idle" | "busy" | "ok" | "held" | "warn";
-const PILL: Record<Tone, string> = {
-  idle: "text-ink-muted",
-  busy: "text-link",
-  ok: "text-success-ink",
-  held: "text-info-ink",
-  warn: "text-warning-ink",
-};
-const DOT: Record<Tone, string> = {
-  idle: "bg-ink-muted",
-  busy: "bg-link",
-  ok: "bg-success-ink",
-  held: "bg-info-ink",
-  warn: "bg-warning-ink",
-};
-
-function Status({ tone, children }: { tone: Tone; children: React.ReactNode }) {
-  return (
-    <span className={cn("flex min-w-0 items-center gap-1.5 t-caption font-medium transition-colors duration-300", PILL[tone])}>
-      {tone === "busy" ? <Loader2 className="size-3 shrink-0 animate-spin motion-reduce:animate-none" /> : <span className={cn("size-1.5 shrink-0 rounded-full transition-colors duration-300", DOT[tone])} />}
-      {children}
-    </span>
-  );
-}
 
 function Card({ icon: Icon, title, line, className, children }: { icon: typeof CalendarClock; title: string; line: string; className?: string; children: React.ReactNode }) {
   return (
@@ -245,7 +172,7 @@ function ApprovalScene() {
 /* ---------- 3. Stop-all switch: the queue drains while sending, freezes when paused, drains again ---------- */
 
 function KillSwitchScene() {
-  const { running, still } = useContext(MotionCtx);
+  const { running, still } = useMotion();
   const [on, setOn] = useState(true);
   const [queued, setQueued] = useState(12);
   useEffect(() => {
@@ -387,7 +314,7 @@ const P_STEPS = [2300, 1000, 650, 650, 650, 2600] as const;
 
 function ReplyScene() {
   const s = useLoop(P_STEPS);
-  const { running, still } = useContext(MotionCtx);
+  const { running, still } = useMotion();
   const [chars, setChars] = useState(still ? MESSAGE.length : 0);
   useEffect(() => {
     if (still) {
@@ -446,7 +373,7 @@ const FEED = [
 ];
 
 function PaymentScene() {
-  const { running, still } = useContext(MotionCtx);
+  const { running, still } = useMotion();
   const [count, setCount] = useState(still ? FEED.length : 3);
   useEffect(() => {
     if (still || !running) return;
@@ -480,28 +407,10 @@ function PaymentScene() {
 /* ---------- the section ---------- */
 
 export function Features() {
-  const ref = useRef<HTMLElement>(null);
-  const [inView, setInView] = useState(false);
-  const [paused, setPaused] = useState(false);
-  const [reduce, setReduce] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduce(mq.matches);
-    const on = () => setReduce(mq.matches);
-    mq.addEventListener("change", on);
-    const el = ref.current;
-    if (!el) return () => mq.removeEventListener("change", on);
-    const io = new IntersectionObserver(([e]) => setInView(!!e?.isIntersecting), { threshold: 0.05 });
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      mq.removeEventListener("change", on);
-    };
-  }, []);
+  const { ref, paused, setPaused, reduce, motion } = useMotionRoot<HTMLElement>();
 
   return (
-    <MotionCtx.Provider value={{ running: inView && !paused && !reduce, still: reduce }}>
+    <MotionCtx.Provider value={motion}>
       <section ref={ref} id="features" aria-labelledby="features-h" data-paused={paused} className="feat-grid mx-auto grid max-w-(--content-max) gap-10 gutter pt-28 pb-20 md:pt-32">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <h2 id="features-h" tabIndex={-1} className="t-display-lg max-w-[22ch]">

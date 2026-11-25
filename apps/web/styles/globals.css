@@ -309,26 +309,3 @@
   .chip, .card-edge { border: 1px solid CanvasText; }
 }
 
-/* ---- Landing page (S32) ---- */
-@layer components {
-  /*
-   * The story ("How it works") sits on the page background; the 3D stage is transparent on top of it, so there is
-   * no box and no seam. (The hero has its own section since 2026-11-24, so the old inverse-to-page blend is gone.)
-   */
-  .story { background: var(--color-bg); }
-  .still { transition: opacity var(--duration-fast) var(--ease-standard); }
-  .canvas-fade { transition: opacity var(--duration-slow) var(--ease-standard); }
-  .reveal { animation: reveal-in var(--duration-transform-base) var(--ease-enter) both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
-  @media (prefers-reduced-motion: reduce) {
-    .still, .canvas-fade { transition: none; }
-    .reveal { animation: none; }
-  }
-  .faq summary::-webkit-details-marker { display: none; }
-  .faq details[open] .faq-chevron { transform: rotate(90deg); }
-  .faq-chevron { transition: transform var(--duration-transform-base) var(--ease-standard); }
-  .faq details[open] .faq-answer { animation: fade-in var(--duration-base) var(--ease-enter); }
-}
-@keyframes reveal-in {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: none; }
-}

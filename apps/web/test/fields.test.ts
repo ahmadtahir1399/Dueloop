@@ -4,15 +4,14 @@
 //   - no raw <textarea> outside components/ui: use components/ui/textarea;
 //   - no raw <input> outside components/ui, except type="hidden" (form plumbing, never visible);
 //   - components/theme-toggle.tsx keeps native radios: §3.1.4 requires the theme control to be native radio inputs.
-// Out of scope: app/(public)/** and lib/public/** (customer pages are server-built HTML strings, not React; §4.7) and
-// features/landing/three/** (WebGL scene, no form controls).
+// Out of scope: app/(public)/** and lib/public/** (customer pages are server-built HTML strings, not React; §4.7).
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const WEB = path.resolve(__dirname, '..');
 const ROOTS = ['app', 'components', 'features'];
-const SKIP = [/^app[\\/]\(public\)/, /^features[\\/]landing[\\/]three/];
+const SKIP = [/^app[\\/]\(public\)/];
 const UI = /^components[\\/]ui[\\/]/;
 const NATIVE_RADIO_ALLOWED = new Set(['components/theme-toggle.tsx']);
 
