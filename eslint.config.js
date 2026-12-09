@@ -5,7 +5,6 @@ import js from '@eslint/js';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
-
 const repoRoot = path.dirname(fileURLToPath(import.meta.url));
 const coreSrc = path.join(repoRoot, 'packages', 'core', 'src');
 

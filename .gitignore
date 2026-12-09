@@ -3,8 +3,6 @@ coverage/
 *.log
 .DS_Store
 # Secrets and local env: only the generated example is committed.
-.env
-.env.*
 !.env.example
 *.pem
 # Demo state (prompt 7): logs, pids, per-run credentials, recordings, drill output.
@@ -16,3 +14,4 @@ playwright-report/
 .reports/
 # Rendered from docs/guides/*.html by `pnpm guide:pdf`; binaries are not committed (repo:audit).
 docs/guides/*.pdf
+.env*
